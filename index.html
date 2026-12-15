@@ -1,0 +1,2257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b121a">
+<meta name="description" content="VANTIQ — Understand the market. Master your strategy. Educational paper trading, multi-timeframe charts, interactive academy.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>VANTIQ — Understand the market. Master your strategy</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b121a;--panel:#121e2a;--panel2:#192938;--line:#2a3b4b;
+  --txt:#edf4fa;--muted:#9db0c1;--green:#3bd6a0;--red:#ff7480;
+  --blue:#79baff;--gold:#f1c66d;--orange:#f0a05a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{
+  position:sticky;top:0;z-index:20;background:#0d1721;border-bottom:1px solid var(--line);
+  padding:12px max(14px,calc((100vw - 1450px)/2));
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap
+}
+.logo{font-weight:900;letter-spacing:1px;font-size:20px;display:flex;align-items:center;gap:8px}
+.logo .v{color:var(--green);font-size:22px}
+.logo .tagline{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.3px;margin-left:4px}
+.topright{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{border:1px solid #66552e;color:var(--gold);padding:4px 8px;border-radius:30px;font-size:11px}
+.tag.live{border-color:#27614f;color:var(--green);background:#142b27}
+button,select,input,textarea{font:inherit}
+button{
+  background:var(--panel2);border:1px solid var(--line);border-radius:9px;
+  padding:9px 12px;color:var(--txt);cursor:pointer
+}
+button:hover{filter:brightness(1.12)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:#174c3e;border-color:#287e64}
+.danger{background:#542d36;border-color:#8b4853}
+.active{outline:1px solid var(--green);background:#20493f}
+.install{background:#244c70;border-color:#417eb4}
+nav{
+  display:flex;gap:7px;flex-wrap:wrap;
+  padding:10px max(14px,calc((100vw - 1450px)/2));
+  border-bottom:1px solid var(--line);background:#0d1721
+}
+nav button{font-size:13px;padding:7px 11px}
+main{max-width:1450px;margin:auto;padding:16px;display:grid;gap:14px}
+.view{display:none}
+.view.show{display:grid;gap:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(285px,.85fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.card h2{font-size:16px;margin:0 0 10px}
+.metric small,.muted{color:var(--muted)}
+.metric strong{display:block;font-size:22px;margin:3px 0}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.row h2{margin:0}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap}
+.toolbar button{font-size:12px;padding:6px 9px}
+.field{display:grid;gap:5px;margin:9px 0}
+.field label{font-size:12px;color:var(--muted)}
+input,select,textarea{
+  width:100%;background:#0d1721;color:var(--txt);
+  border:1px solid var(--line);border-radius:8px;padding:10px
+}
+textarea{min-height:80px;resize:vertical}
+.chart-wrap{position:relative}
+.chart{height:340px;margin-top:8px}
+.chart canvas{width:100%;height:100%;display:block;cursor:crosshair}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}
+td,th{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line)}
+th{color:var(--muted)}
+.notice{
+  background:#2b2619;border:1px solid #66552e;color:#f3dca8;
+  border-radius:10px;padding:10px 12px;font-size:12px
+}
+.goodnotice{
+  background:#142b27;border:1px solid #27614f;color:#b9ebd7;
+  border-radius:10px;padding:10px 12px;font-size:12px
+}
+.pill{background:#263a4a;border-radius:30px;padding:3px 8px;font-size:11px}
+.lesson{
+  padding:12px;border:1px solid var(--line);background:var(--panel2);
+  border-radius:10px;margin:9px 0
+}
+.lesson h3{font-size:14px;margin:0 0 5px}
+.lesson p{margin:4px 0;color:var(--muted);font-size:13px}
+.lesson ul{margin:6px 0;padding-left:18px;color:var(--muted);font-size:13px}
+.lesson li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.small{font-size:12px}
+.hidden{display:none!important}
+.bar{height:8px;background:#263747;border-radius:9px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--blue)}
+footer{max-width:1450px;margin:auto;padding:0 16px 28px;color:var(--muted);font-size:11px}
+.tutorial-banner{
+  background:#1a2a3a;border:1px solid #3a5a7a;border-radius:12px;
+  padding:12px 14px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap
+}
+.tutorial-banner button{flex-shrink:0}
+.progress-dots{display:flex;gap:6px;margin-top:6px}
+.progress-dots span{width:8px;height:8px;border-radius:50%;background:#3a4a5a}
+.progress-dots span.on{background:var(--green)}
+.level-tag{
+  display:inline-block;font-size:10px;padding:2px 7px;border-radius:20px;
+  border:1px solid var(--line);color:var(--muted);margin-left:6px
+}
+.level-tag.beginner{border-color:#287e64;color:var(--green)}
+.level-tag.intermediate{border-color:#66552e;color:var(--gold)}
+.level-tag.advanced{border-color:#8b4853;color:var(--red)}
+
+/* Context menu */
+.ctx-menu{
+  position:fixed;z-index:100;min-width:200px;
+  background:#152230;border:1px solid var(--line);border-radius:10px;
+  box-shadow:0 12px 40px rgba(0,0,0,.55);padding:6px 0;display:none
+}
+.ctx-menu.show{display:block}
+.ctx-menu button{
+  display:block;width:100%;text-align:left;background:none;border:0;
+  padding:9px 14px;border-radius:0;font-size:13px
+}
+.ctx-menu button:hover{background:#1e3144}
+.ctx-menu .sep{height:1px;background:var(--line);margin:5px 0}
+
+/* Multi-chart layout */
+.multi-grid{
+  display:grid;gap:12px;
+  grid-template-columns:1fr 1fr;
+}
+.multi-grid.one{grid-template-columns:1fr}
+.multi-grid.three{grid-template-columns:1fr 1fr 1fr}
+.multi-panel .chart{height:240px}
+.multi-panel h3{font-size:13px;margin:0 0 6px;color:var(--muted)}
+
+/* Annotation legend */
+.ann-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:11px}
+.ann-legend span{display:inline-flex;align-items:center;gap:4px}
+.ann-legend i{width:12px;height:3px;border-radius:2px;display:inline-block}
+.ann-legend .ann-item{background:#1a2a3a;border:1px solid var(--line);border-radius:20px;padding:3px 8px 3px 8px}
+.ann-legend .ann-x{
+  background:transparent;border:0;color:var(--muted);cursor:pointer;
+  padding:0 0 0 4px;font-size:14px;line-height:1;margin-left:2px
+}
+.ann-legend .ann-x:hover{color:var(--red)}
+
+/* Academy viz */
+.viz-box{
+  background:#0d1721;border:1px solid var(--line);border-radius:10px;
+  padding:12px;margin:10px 0;min-height:160px
+}
+.viz-box canvas{width:100%;height:140px;display:block}
+.quiz-box{margin-top:12px}
+.quiz-box .q{font-weight:600;margin-bottom:8px}
+.quiz-box .opts{display:grid;gap:6px}
+.quiz-box .opts button{text-align:left}
+.quiz-feedback{margin-top:8px;font-size:13px}
+
+/* Tab tip overlay */
+.tab-tip{
+  background:#1a2a3a;border:1px solid #3a5a7a;border-radius:12px;
+  padding:12px 14px;margin-bottom:4px
+}
+.tab-tip h3{margin:0 0 6px;font-size:14px}
+.tab-tip p{margin:0 0 8px;color:var(--muted);font-size:13px}
+.tab-tip ul{margin:0 0 10px;padding-left:18px;color:var(--muted);font-size:13px}
+.tab-tip .tip-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+@media(max-width:900px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols{grid-template-columns:1fr}
+  .three{grid-template-columns:1fr}
+  .multi-grid,.multi-grid.three{grid-template-columns:1fr}
+  .chart{height:260px}
+  .logo .tagline{display:none}
+}
+@media(max-width:460px){
+  main{padding:10px}
+  .card{padding:11px}
+  .metric strong{font-size:18px}
+  .logo{font-size:16px}
+  header{padding:10px 12px}
+  .two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <span class="v">V</span>ANTIQ
+    <span class="tagline">Understand the market · Master your strategy</span>
+  </div>
+  <div class="topright">
+    <span class="tag" id="feedStatus">DEMO DATA</span>
+    <button class="install hidden" id="installBtn">Install app</button>
+  </div>
+</header>
+
+<nav id="nav">
+  <button class="active" data-view="trade">Practice desk</button>
+  <button data-view="portfolio">Portfolio</button>
+  <button data-view="academy">Academy</button>
+  <button data-view="coach">Coach & risk</button>
+  <button data-view="replay">Replay & backtest</button>
+  <button data-view="settings">Data & settings</button>
+</nav>
+
+<main>
+  <div class="notice">
+    <b>Educational only — not a broker, not investment advice.</b>
+    VANTIQ teaches core market concepts and lets you practice process with paper trades.
+    Demo quotes are synthetic. Crypto can use Coinbase public ticker. Stocks/ETFs/forex use a simulated live stream unless you set a custom endpoint. No real orders or money.
+  </div>
+
+  <div id="tutorialBanner" class="tutorial-banner hidden">
+    <div style="flex:1">
+      <strong id="tutTitle">Welcome to VANTIQ</strong>
+      <p class="muted small" id="tutText" style="margin:4px 0 0"></p>
+      <div class="progress-dots" id="tutDots"></div>
+    </div>
+    <button id="tutSkip">Skip</button>
+    <button class="primary" id="tutNext">Next</button>
+  </div>
+
+  <!-- PRACTICE DESK -->
+  <section class="view show" id="trade">
+    <div id="tip-trade" class="tab-tip hidden"></div>
+    <div class="grid">
+      <div class="card metric"><small>Account equity</small><strong id="equity">$1,000.00</strong><small id="return" class="muted">$0.00 · 0.00%</small></div>
+      <div class="card metric"><small>Available cash</small><strong id="cash">$1,000.00</strong><small class="muted">USD paper cash</small></div>
+      <div class="card metric"><small>Positions value</small><strong id="marketValue">$0.00</strong><small class="muted">Open holdings</small></div>
+      <div class="card metric"><small>Realized P/L</small><strong id="realized">$0.00</strong><small class="muted">Closed trades</small></div>
+    </div>
+
+    <div class="row" style="margin-bottom:4px">
+      <div class="toolbar">
+        <button id="toggleMulti" title="Multi-timeframe workspace">Multi TF</button>
+        <button id="clearAnnotations">Clear annotations</button>
+        <button id="zoomIn" title="Zoom into recent bars">Zoom in</button>
+        <button id="zoomOut" title="Show more history">Zoom out</button>
+        <button id="zoomReset" title="Reset zoom">Reset view</button>
+      </div>
+      <span class="pill small muted">Right-click / long-press chart → draw tools · Scroll wheel zooms</span>
+    </div>
+
+    <!-- Single chart (default) -->
+    <div id="singleChartLayout" class="cols">
+      <div class="card">
+        <div class="row">
+          <div>
+            <h2 id="assetTitle">Bitcoin · BTC-USD</h2>
+            <strong id="lastPrice" style="font-size:25px">—</strong>
+            <span id="dailyChange" class="pos">+0.00%</span>
+          </div>
+          <div class="toolbar" id="marketTabs">
+            <button data-market="stocks">Stocks</button>
+            <button data-market="etfs">ETFs</button>
+            <button class="active" data-market="crypto">Crypto</button>
+            <button data-market="forex">Forex</button>
+          </div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <select id="assetSelect" style="max-width:290px"></select>
+          <div class="toolbar" id="ranges">
+            <button data-range="1m">1m</button>
+            <button data-range="5m">5m</button>
+            <button data-range="15m">15m</button>
+            <button data-range="1h">1h</button>
+            <button data-range="4h">4h</button>
+            <button class="active" data-range="1D">1D</button>
+            <button data-range="1W">1W</button>
+            <button data-range="1M">1M</button>
+            <button data-range="3M">3M</button>
+            <button data-range="1Y">1Y</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <div class="chart"><canvas id="priceChart"></canvas></div>
+        </div>
+        <div class="row small muted">
+          <span id="ohlc">OHLC</span>
+          <span id="quoteTime">Demo quote</span>
+          <span id="zoomLabel" class="pill">View: full</span>
+        </div>
+        <div class="ann-legend" id="annLegend"></div>
+        <div class="toolbar" style="margin-top:10px">
+          <button id="toggleSMA" class="active">SMA 20</button>
+          <button id="toggleEMA">EMA 9</button>
+          <button id="toggleVolume" class="active">Volume</button>
+          <button id="toggleSR">S/R zones</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Order ticket</h2>
+        <div class="two">
+          <button id="buyBtn" class="primary active">BUY</button>
+          <button id="sellBtn" class="danger">SELL</button>
+        </div>
+        <div class="field">
+          <label>Order type</label>
+          <select id="orderType">
+            <option>Market</option>
+            <option>Limit</option>
+            <option>Stop</option>
+            <option>Stop-limit</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Quantity / units</label>
+          <input id="qty" type="number" min="0.000001" step="any" value="0.01">
+        </div>
+        <div class="field hidden" id="triggerField">
+          <label id="triggerLabel">Trigger price</label>
+          <input id="triggerPrice" type="number" min="0.000001" step="any">
+        </div>
+        <div class="field hidden" id="limitField">
+          <label>Limit price</label>
+          <input id="limitPrice" type="number" min="0.000001" step="any">
+        </div>
+        <div class="field">
+          <label>Estimated order value (includes demo spread)</label>
+          <strong id="estimate">—</strong>
+        </div>
+        <div class="field">
+          <label>Demo spread / slippage model</label>
+          <select id="execModel">
+            <option value="tight">Tight (0.02% + 1 tick)</option>
+            <option value="normal" selected>Normal (0.05% + 2 ticks)</option>
+            <option value="wide">Wide (0.12% + 4 ticks)</option>
+          </select>
+        </div>
+        <button id="submitOrder" class="primary" style="width:100%">Place paper buy</button>
+        <p id="orderMsg" class="small muted">Market orders fill at the current simulator quote plus a small educational spread.</p>
+        <hr style="border:0;border-top:1px solid var(--line);margin:15px 0">
+        <h2>Watchlist</h2>
+        <div id="watchlist" class="small"></div>
+        <div class="field"><button id="addWatch">＋ Add current asset</button></div>
+      </div>
+    </div>
+
+    <!-- Multi-timeframe layout (hidden by default) -->
+    <div id="multiChartLayout" class="hidden">
+      <div class="card">
+        <div class="row">
+          <h2>Multi-timeframe workspace</h2>
+          <div class="toolbar">
+            <select id="multiAsset" style="max-width:200px"></select>
+            <button id="multiExit">Exit multi view</button>
+          </div>
+        </div>
+        <p class="small muted" style="margin:0 0 8px">Choose up to 4 timeframes to show side by side.</p>
+        <div class="toolbar" id="multiTfPicker" style="margin-bottom:10px">
+          <button type="button" data-mtf="1m" class="active">1m</button>
+          <button type="button" data-mtf="5m" class="active">5m</button>
+          <button type="button" data-mtf="15m" class="active">15m</button>
+          <button type="button" data-mtf="1h" class="active">1h</button>
+          <button type="button" data-mtf="4h">4h</button>
+          <button type="button" data-mtf="1D">1D</button>
+          <button type="button" data-mtf="1W">1W</button>
+        </div>
+        <div class="multi-grid" id="multiGrid"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <h2>Open positions & protective orders</h2>
+        <span class="pill" id="positionCount">0 positions</span>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Asset</th><th>Units</th><th>Avg cost</th><th>Last</th>
+              <th>Unrealized P/L</th><th>Stop loss</th><th>Take profit</th>
+            </tr>
+          </thead>
+          <tbody id="positions"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="view" id="portfolio">
+    <div id="tip-portfolio" class="tab-tip hidden"></div>
+    <div class="grid">
+      <div class="card metric"><small>Starting balance</small><strong>$1,000.00</strong></div>
+      <div class="card metric"><small>Closed trades</small><strong id="closedCount">0</strong></div>
+      <div class="card metric"><small>Win rate</small><strong id="winRate">—</strong></div>
+      <div class="card metric"><small>Profit factor</small><strong id="profitFactor">—</strong></div>
+    </div>
+    <div class="card">
+      <h2>Performance & trade journal</h2>
+      <p class="muted small">Add a short reason after each trade to build a reviewable journal.</p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th><th>Symbol</th><th>Side</th><th>Units</th>
+              <th>Fill</th><th>Realized P/L</th><th>Trade note</th>
+            </tr>
+          </thead>
+          <tbody id="history"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Risk snapshot</h2>
+      <p id="riskSummary" class="muted">No open positions.</p>
+      <div id="riskDetails" class="small muted" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <h2>Why a strategy may have worked (or not)</h2>
+      <div id="strategyReview" class="lesson">
+        <p class="muted">Close a few trades to see a simple review of win rate, average win vs loss, and concentration.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACADEMY -->
+  <section class="view" id="academy">
+    <div id="tip-academy" class="tab-tip hidden"></div>
+    <div class="card">
+      <div class="row">
+        <h2>Academy</h2>
+        <div class="toolbar">
+          <button class="active" data-academy="investing">Investing 101</button>
+          <button data-academy="compound">Compounding</button>
+          <button data-academy="allocate">Allocation</button>
+          <button data-academy="charts">Charts</button>
+          <button data-academy="patterns">Patterns</button>
+          <button data-academy="structure">Structure & S/R</button>
+          <button data-academy="risk">Risk & R:R</button>
+          <button data-academy="mistakes">Mistakes</button>
+          <button data-academy="uncertainty">Uncertainty</button>
+        </div>
+      </div>
+
+      <!-- INVESTING 101 -->
+      <div id="academyInvesting" class="academy-panel">
+        <p class="muted">Start here. Investing is mostly about goals, time, costs, and behavior — not picking the next hot ticker.</p>
+        <div class="lesson">
+          <h3>Investing vs trading <span class="level-tag beginner">Beginner</span></h3>
+          <p><b>Investing</b> usually means owning productive assets for years or decades so compounding and economic growth can work. You accept volatility in exchange for a share of long-term business results.</p>
+          <p><b>Trading</b> focuses on shorter-term price moves — hours, days, or weeks. It demands process, risk limits, and emotional control. Paper trading in VANTIQ is for learning process and risk habits, not for proving you can beat the market.</p>
+        </div>
+        <div class="two">
+          <div class="lesson">
+            <h3>Own a slice of the economy</h3>
+            <p>Buying a broad stock index fund means you own tiny pieces of many companies. Historically, diversified equity ownership has grown with the economy over long periods — but past returns do not guarantee future results.</p>
+          </div>
+          <div class="lesson">
+            <h3>Time horizon matters</h3>
+            <p>Money you need soon (rent, emergency fund, a purchase in 1–2 years) often belongs in safer cash or short bonds, not in volatile stocks. Matching risk to when you need the money is one of the first practical skills.</p>
+          </div>
+        </div>
+        <div class="lesson">
+          <h3>Emergency buffer first <span class="level-tag beginner">Beginner</span></h3>
+          <p>Before investing money you might need soon, most educators recommend an emergency cash buffer (often a few months of expenses). That reduces the chance you must sell investments at a bad time just to cover a bill.</p>
+          <ul>
+            <li>Cash and short-term instruments are for stability and access.</li>
+            <li>Long-horizon capital can tolerate more equity risk.</li>
+            <li>Past market returns are historical observations only — not promises.</li>
+          </ul>
+        </div>
+        <div class="viz-box">
+          <canvas id="vizInvesting"></canvas>
+          <p class="small muted" style="margin:6px 0 0">Visual: long-term ownership (smooth upward path) vs short-term noise (jagged path)</p>
+        </div>
+        <div class="quiz-box" id="quizInvesting"></div>
+      </div>
+
+      <!-- COMPOUNDING -->
+      <div id="academyCompound" class="academy-panel hidden">
+        <p class="muted">Compounding is growth on top of prior growth. Small rate differences and fees become huge over decades.</p>
+        <div class="lesson">
+          <h3>What compounding means <span class="level-tag beginner">Beginner</span></h3>
+          <p>You earn returns not only on new contributions, but on prior returns as well. A simplified illustration assumes a constant average return — real markets are volatile, and the <b>sequence</b> of returns matters (especially when you are withdrawing).</p>
+        </div>
+        <div class="lesson">
+          <h3>Interactive long-term growth demo</h3>
+          <div class="two">
+            <div class="field"><label>Starting amount ($)</label><input id="cmpStart" type="number" value="1000"></div>
+            <div class="field"><label>Monthly contribution ($)</label><input id="cmpMonthly" type="number" value="200"></div>
+            <div class="field"><label>Years</label><input id="cmpYears" type="number" value="20"></div>
+            <div class="field"><label>Assumed annual return (%)</label><input id="cmpRate" type="number" value="7" step="0.1"></div>
+          </div>
+          <p><strong>Illustrative ending balance: <span id="cmpResult">—</span></strong></p>
+          <p id="cmpBreakdown" class="small muted"></p>
+          <div class="viz-box"><canvas id="cmpChart"></canvas></div>
+        </div>
+        <div class="lesson">
+          <h3>Fees compound against you <span class="level-tag intermediate">Intermediate</span></h3>
+          <p>Higher ongoing fees (fund expense ratios, frequent trading costs) generally reduce ending wealth over decades. A constant average return model is a teaching tool — it does not remove sequence risk or guarantee any outcome.</p>
+        </div>
+        <div class="quiz-box" id="quizCompound"></div>
+      </div>
+
+      <!-- ALLOCATION -->
+      <div id="academyAllocate" class="academy-panel hidden">
+        <p class="muted">Asset allocation is how you split money across stocks, bonds, cash, and other classes. The mix often drives long-term risk and return more than any single security.</p>
+        <div class="lesson">
+          <h3>Why allocation matters <span class="level-tag beginner">Beginner</span></h3>
+          <p>A higher stock share has historically meant higher average long-run return <b>and</b> higher short-term swings. That is not a guarantee every year. Bonds and cash usually add ballast and income, at the cost of lower expected growth.</p>
+        </div>
+        <div class="lesson">
+          <h3>Toy allocation slider</h3>
+          <div class="field">
+            <label>Stock share: <span id="allocPctLabel">60</span>%</label>
+            <input id="allocPct" type="range" min="0" max="100" value="60">
+          </div>
+          <p id="allocMix" class="small">60% stocks / 40% bonds-or-cash (toy split).</p>
+          <p id="allocFeel" class="muted small"></p>
+          <div class="viz-box"><canvas id="vizAlloc"></canvas></div>
+        </div>
+        <div class="lesson">
+          <h3>Match horizon to risk <span class="level-tag intermediate">Intermediate</span></h3>
+          <p>Money needed in 1–2 years is often better in safer cash or short bonds. Aggressive equity allocations can feel fine in bull markets and brutal in deep drawdowns — plan for both.</p>
+        </div>
+        <div class="quiz-box" id="quizAllocate"></div>
+      </div>
+
+      <!-- CHARTS -->
+      <div id="academyCharts" class="academy-panel hidden">
+        <p class="muted">Charts summarize price history. They describe the past; they do not predict the next tick with certainty.</p>
+        <div class="lesson">
+          <h3>Candlesticks & OHLC <span class="level-tag beginner">Beginner</span></h3>
+          <p>Each candle shows <b>Open, High, Low, Close</b> (OHLC) for a time period. A candle that closes above its open is typically drawn as bullish (often green). One that closes below is bearish (often red).</p>
+          <ul>
+            <li><b>Open</b> — first traded price in the period</li>
+            <li><b>High / Low</b> — extremes during the period</li>
+            <li><b>Close</b> — last traded price in the period</li>
+          </ul>
+        </div>
+        <div class="lesson">
+          <h3>Moving averages <span class="level-tag intermediate">Intermediate</span></h3>
+          <p>Moving averages (SMA, EMA) smooth recent prices to show an average level. They lag price and do not predict the future; they help you see trend direction and average cost of recent bars.</p>
+          <p>Volume bars under the chart show how much traded. High volume on a move can reflect stronger participation — still not a guarantee of continuation.</p>
+        </div>
+        <div class="viz-box">
+          <canvas id="vizCharts"></canvas>
+          <p class="small muted" style="margin:6px 0 0">Sample candles (illustrative)</p>
+        </div>
+        <div class="quiz-box" id="quizCharts"></div>
+      </div>
+
+      <!-- PATTERNS -->
+      <div id="academyPatterns" class="academy-panel hidden">
+        <p class="muted">Patterns are visual shorthand for common sequences. They are observations about the past, not guarantees.</p>
+        <div class="lesson">
+          <h3>Trend structure <span class="level-tag intermediate">Intermediate</span></h3>
+          <p>An uptrend is often described as higher highs and higher lows. A downtrend as lower highs and lower lows. Ranges oscillate between roughly horizontal boundaries.</p>
+          <p>Recognizing structure helps you describe what price has been doing — not what it must do next.</p>
+        </div>
+        <div class="lesson">
+          <h3>Common names, limited edge <span class="level-tag intermediate">Intermediate</span></h3>
+          <p>Names like “flag,” “triangle,” or “double bottom” label shapes. They can help communication, but treating any pattern as a certainty is a common mistake. Context, risk placement, and follow-through matter more than the label.</p>
+        </div>
+        <div class="viz-box">
+          <canvas id="vizPatterns"></canvas>
+          <p class="small muted" style="margin:6px 0 0">Sketch of an uptrend path (illustrative)</p>
+        </div>
+        <div class="quiz-box" id="quizPatterns"></div>
+      </div>
+
+      <!-- STRUCTURE & S/R -->
+      <div id="academyStructure" class="academy-panel hidden">
+        <p class="muted">Support and resistance are areas where price previously reacted. Treat them as zones, not magical exact lines.</p>
+        <div class="lesson">
+          <h3>Zones, not laser lines <span class="level-tag intermediate">Intermediate</span></h3>
+          <p>Prior highs and lows can act as potential magnets or barriers because many participants watch the same levels. A break of a zone may be real or false — context and follow-through matter.</p>
+          <ul>
+            <li><b>Support</b> — area where buying previously outweighed selling</li>
+            <li><b>Resistance</b> — area where selling previously outweighed buying</li>
+            <li>Broken support can become resistance (and vice versa) — again, not a rule of nature</li>
+          </ul>
+        </div>
+        <div class="viz-box">
+          <canvas id="vizStructure"></canvas>
+          <p class="small muted" style="margin:6px 0 0">Gold = resistance zone · Blue = support zone (toy illustration)</p>
+        </div>
+        <div class="quiz-box" id="quizStructure"></div>
+      </div>
+
+      <!-- RISK & R:R -->
+      <div id="academyRisk" class="academy-panel hidden">
+        <p class="muted">Risk management is about surviving a streak of losses and sizing so one idea cannot wreck the account.</p>
+        <div class="lesson">
+          <h3>Risk per trade & position size <span class="level-tag intermediate">Intermediate</span></h3>
+          <p>Many educators suggest risking a small fixed percent of capital per idea (e.g. 0.5–2%). Position size then depends on the distance from entry to your stop — not on how confident you feel.</p>
+          <p>Formula idea: risk dollars = account × risk%; size ≈ risk dollars ÷ (entry − stop).</p>
+        </div>
+        <div class="lesson">
+          <h3>Risk / reward (R:R) <span class="level-tag intermediate">Intermediate</span></h3>
+          <p>A favorable risk/reward ratio (e.g. risking $1 to try to make $2+) describes payoff structure. It does <b>not</b> guarantee a winning trade. You still need a process and acceptance that many setups will fail.</p>
+        </div>
+        <div class="viz-box">
+          <canvas id="vizRisk"></canvas>
+          <p class="small muted" style="margin:6px 0 0">Illustrative risk bar vs larger reward bar</p>
+        </div>
+        <div class="quiz-box" id="quizRisk"></div>
+      </div>
+
+      <!-- MISTAKES -->
+      <div id="academyMistakes" class="academy-panel hidden">
+        <p class="muted">Common behavioral traps that interrupt compounding and process.</p>
+        <div class="lesson">
+          <h3>Frequent mistakes <span class="level-tag beginner">Beginner</span></h3>
+          <ul>
+            <li><b>Panic-selling</b> a diversified long-term plan after a crash often locks in losses and interrupts compounding.</li>
+            <li><b>Chasing</b> recent top performers frequently means buying after strength and at higher valuations.</li>
+            <li><b>Ignoring fees and taxes</b> silently erodes long-term wealth.</li>
+            <li><b>Over-concentration</b> in one name or theme magnifies single-event risk.</li>
+            <li><b>Treating paper P/L as proof of skill</b> — simulators omit many real frictions and emotions.</li>
+          </ul>
+        </div>
+        <div class="viz-box">
+          <canvas id="vizMistakes"></canvas>
+          <p class="small muted" style="margin:6px 0 0">Green: holding through a dip · Red dashed: panic exit path</p>
+        </div>
+        <div class="quiz-box" id="quizMistakes"></div>
+      </div>
+
+      <!-- UNCERTAINTY -->
+      <div id="academyUncertainty" class="academy-panel hidden">
+        <p class="muted">Even good plans have ugly years. Uncertainty is a feature of markets, not a bug you can eliminate with indicators.</p>
+        <div class="lesson">
+          <h3>Living with uncertainty <span class="level-tag advanced">Advanced</span></h3>
+          <p>Indicators like moving averages, RSI, or MACD primarily describe aspects of recent price behavior. They do not remove uncertainty or predict the next candle with high accuracy.</p>
+          <p>Diversification, a suitable time horizon, and a written process reduce the <b>damage</b> of being wrong — they do not remove the possibility of multi-year drawdowns.</p>
+        </div>
+        <div class="lesson">
+          <h3>Process over prediction</h3>
+          <p>The educational goal is not to “be right every time.” It is to size risk, journal decisions, and stay solvent so compounding has a chance to work over long periods.</p>
+        </div>
+        <div class="viz-box">
+          <canvas id="vizUncertainty"></canvas>
+          <p class="small muted" style="margin:6px 0 0">Noisy path vs smoother long-term direction (illustrative)</p>
+        </div>
+        <div class="quiz-box" id="quizUncertainty"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COACH -->
+  <section class="view" id="coach">
+    <div id="tip-coach" class="tab-tip hidden"></div>
+    <div class="card">
+      <h2>Coach snapshot</h2>
+      <p id="coachText" class="muted">Select an asset on the Practice desk to see a simple description of recent trend, RSI-style momentum, and volatility. This is descriptive, not a prediction.</p>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h2>Position size helper</h2>
+        <div class="field"><label>Account balance ($)</label><input id="riskBalance" type="number" value="1000"></div>
+        <div class="field"><label>Risk per trade (%)</label><input id="riskPercent" type="number" value="1" step="0.1"></div>
+        <div class="field"><label>Entry</label><input id="riskEntry" type="number" step="any"></div>
+        <div class="field"><label>Stop</label><input id="riskStop" type="number" step="any"></div>
+        <p><strong id="sizeResult">—</strong></p>
+      </div>
+      <div class="card">
+        <h2>Risk / Reward</h2>
+        <div class="field"><label>Target</label><input id="rrTarget" type="number" step="any"></div>
+        <p id="rrResult" class="muted">Enter entry, stop and target.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPLAY -->
+  <section class="view" id="replay">
+    <div id="tip-replay" class="tab-tip hidden"></div>
+    <div class="card">
+      <h2>Candle-by-candle replay</h2>
+      <p class="muted small">Walk through history one bar at a time. Form a hypothesis before revealing the next candle.</p>
+      <div class="chart"><canvas id="replayChart"></canvas></div>
+      <div class="row" style="margin-top:10px">
+        <input id="replayRange" type="range" min="5" max="90" value="10" style="flex:1">
+        <span id="replayStep" class="pill">10 / 90</span>
+      </div>
+      <div class="toolbar" style="margin-top:8px">
+        <button id="revealNext" class="primary">Reveal next candle</button>
+        <button id="resetReplay">Reset</button>
+      </div>
+      <div class="field"><label>Your hypothesis (optional journal)</label><textarea id="replayNote" placeholder="What might the next candle do and why?"></textarea></div>
+      <p id="replayPrompt" class="muted small"></p>
+    </div>
+    <div class="card">
+      <h2>Demo moving-average crossover backtest</h2>
+      <p class="muted small">One synthetic path only. Not proof of edge.</p>
+      <div class="field"><label>Spread model (fraction)</label><input id="btSpread" type="number" value="0.0005" step="0.0001"></div>
+      <button id="runBacktest" class="primary">Run on current series</button>
+      <p id="backtestResult" class="muted" style="margin-top:10px"></p>
+      <div id="backtestWhy" class="lesson hidden">
+        <p id="backtestWhyText"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="view" id="settings">
+    <div id="tip-settings" class="tab-tip hidden"></div>
+    <div class="card">
+      <h2>Live data feeds</h2>
+      <p class="muted small">Crypto uses Coinbase public ticker (real). Stocks, ETFs, and forex use a simulated live stream by default so the desk feels “alive” for practice. Optional custom HTTPS endpoint can supply real quotes for any market.</p>
+      <div class="toolbar">
+        <button id="connectCrypto" class="primary">Connect / reconnect crypto</button>
+        <button id="disconnectCrypto">Disconnect crypto</button>
+        <button id="toggleSimLive" class="primary">Toggle sim-live (stocks/ETFs/FX)</button>
+      </div>
+      <p id="cryptoStatus" class="small muted" style="margin-top:8px">Ready.</p>
+      <p id="simLiveStatus" class="small muted">Sim-live for non-crypto: on</p>
+    </div>
+    <div class="card">
+      <h2>Custom quote endpoint (optional)</h2>
+      <div class="field">
+        <label>HTTPS endpoint that returns JSON like {"symbol":"AAPL","price":192.4}</label>
+        <input id="quoteEndpoint" placeholder="https://your-backend.example/quote">
+      </div>
+      <button id="saveEndpoint">Save endpoint</button>
+      <p id="endpointStatus" class="small muted" style="margin-top:8px"></p>
+    </div>
+    <div class="card">
+      <h2>Data & account</h2>
+      <div class="toolbar">
+        <button id="exportData">Export journal JSON</button>
+        <button id="resetAccount" class="danger">Reset paper account</button>
+        <button id="startTutorial">Restart full tour + tab tips</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  VANTIQ V5.3 · Educational simulator only · No real orders · Markets are uncertain
+</footer>
+
+<!-- Context menu for chart annotations -->
+<div id="ctxMenu" class="ctx-menu">
+  <button data-tool="marker">📍 Add marker line</button>
+  <button data-tool="buy">🟢 Auto-buy line (entry / support)</button>
+  <button data-tool="sell">🔴 Auto-sell line (stop / target)</button>
+  <div class="sep"></div>
+  <button data-tool="range">▭ Draw range zone</button>
+  <button data-tool="hline">― Horizontal level</button>
+  <div class="sep"></div>
+  <button data-tool="removeNearest">🗑 Remove nearest annotation</button>
+  <button data-tool="clear">Clear all annotations</button>
+</div>
+
+<script>
+/* ========== STATE ========== */
+const $ = id => document.getElementById(id);
+const usd = n => "$" + (n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+
+const catalog = {
+  stocks: [
+    ["AAPL","Apple Inc.",192.4],["MSFT","Microsoft",420.1],["GOOGL","Alphabet",175.2],
+    ["AMZN","Amazon",185.6],["NVDA","NVIDIA",880.3],["META","Meta Platforms",510.8],
+    ["TSLA","Tesla",248.5],["JPM","JPMorgan Chase",198.2],["V","Visa",278.4],
+    ["JNJ","Johnson & Johnson",156.3],["WMT","Walmart",68.9],["PG","Procter & Gamble",165.2],
+    ["XOM","Exxon Mobil",112.4],["UNH","UnitedHealth",520.1],["HD","Home Depot",345.6],
+    ["BAC","Bank of America",37.8],["KO","Coca-Cola",61.2],["DIS","Disney",112.5],
+    ["NFLX","Netflix",625.3],["AMD","AMD",162.4],["INTC","Intel",32.1],["CRM","Salesforce",285.6]
+  ],
+  etfs: [
+    ["SPY","S&P 500 ETF",520.4],["QQQ","Nasdaq 100",445.2],["IWM","Russell 2000",205.1],
+    ["VTI","Total Stock Market",260.7],["VOO","Vanguard S&P 500",475.2],
+    ["GLD","Gold",220.3],["TLT","20+ Year Treasury",92.4],["EFA","Developed Markets",78.5],
+    ["EEM","Emerging Markets",42.1],["XLK","Technology Select",210.3],
+    ["XLF","Financial Select",42.8],["ARKK","ARK Innovation",48.6]
+  ],
+  crypto: [
+    ["BTC-USD","Bitcoin",67500],["ETH-USD","Ethereum",3450],["SOL-USD","Solana",145.2],
+    ["XRP-USD","XRP",0.62],["DOGE-USD","Dogecoin",0.15],["ADA-USD","Cardano",0.48],
+    ["AVAX-USD","Avalanche",38.5],["LINK-USD","Chainlink",14.2]
+  ],
+  forex: [
+    ["EUR-USD","Euro / USD",1.085],["GBP-USD","Pound / USD",1.27],["USD-JPY","USD / Yen",151.2],
+    ["AUD-USD","Aussie / USD",0.66],["USD-CAD","USD / Canadian",1.36],
+    ["USD-CHF","USD / Swiss",0.88],["NZD-USD","Kiwi / USD",0.61],["EUR-GBP","Euro / Pound",0.855]
+  ]
+};
+
+let market = "crypto";
+let asset = catalog.crypto[0];
+let rangeKey = "1D";
+let candles = [];
+let showSMA = true, showEMA = false, showVol = true, showSR = false;
+let side = "BUY";
+let liveSocket = null, liveMode = false;
+let simLiveOn = true, simLiveTimer = null;
+let annotations = [];
+let multiMode = false;
+let quizState = {};
+let zoomVisible = null; // null = full series; number = show last N bars
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem("vantiq-v5");
+    if(raw) return JSON.parse(raw);
+  }catch(_){}
+  return {
+    cash:1000, positions:{}, history:[], watch:["BTC-USD","ETH-USD","AAPL","SPY"],
+    tutorialDone:false, tutorialStep:0, endpoint:"",
+    tabTips:{}, simLiveOn:true,
+    prices:{}, priceUpdatedAt:0,
+    multiTFs:["1m","5m","15m","1h"]
+  };
+}
+let state = loadState();
+if(state.simLiveOn===undefined) state.simLiveOn = true;
+if(!state.prices) state.prices = {};
+if(!state.priceUpdatedAt) state.priceUpdatedAt = 0;
+if(!state.multiTFs || !Array.isArray(state.multiTFs)) state.multiTFs = ["1m","5m","15m","1h"];
+simLiveOn = state.simLiveOn;
+function save(){ localStorage.setItem("vantiq-v5", JSON.stringify(state)); }
+
+/* Apply residual price memory: restore last known prices, advance mildly by elapsed time */
+function hydratePricesFromMemory(){
+  const now = Date.now();
+  const elapsedMs = Math.max(0, now - (state.priceUpdatedAt || 0));
+  const elapsedMin = elapsedMs / 60000;
+  Object.values(catalog).flat().forEach(row=>{
+    const sym = row[0];
+    let p = state.prices[sym];
+    if(p==null || !isFinite(p)) p = row[2];
+    // Mild random walk for background continuity (capped so long offline gaps don't explode)
+    if(elapsedMin > 0.5 && elapsedMin < 60*24*7){
+      const steps = Math.min(120, Math.floor(elapsedMin / 2));
+      for(let i=0;i<steps;i++){
+        p = Math.max(0.0001, p * (1 + (Math.random()-0.48)*0.0015));
+      }
+    }
+    row[2] = p;
+    state.prices[sym] = p;
+  });
+  state.priceUpdatedAt = now;
+  save();
+}
+function rememberPrice(sym, p){
+  if(!sym || p==null || !isFinite(p)) return;
+  state.prices[sym] = p;
+  state.priceUpdatedAt = Date.now();
+  // keep catalog row in sync
+  const row = Object.values(catalog).flat().find(x=>x[0]===sym);
+  if(row) row[2] = p;
+}
+
+/* ========== CANDLE GENERATION ========== */
+const rangeBars = {
+  "1m": 120, "5m": 96, "15m": 96, "1h": 72, "4h": 60,
+  "1D": 90, "1W": 52, "1M": 60, "3M": 90, "1Y": 120
+};
+/* Approximate bar step in ms for realistic time axis */
+const rangeStepMs = {
+  "1m": 60e3, "5m": 5*60e3, "15m": 15*60e3, "1h": 60*60e3, "4h": 4*60*60e3,
+  "1D": 24*60*60e3, "1W": 7*24*60*60e3, "1M": 30*24*60*60e3, "3M": 90*24*60*60e3, "1Y": 365*24*60*60e3
+};
+/* Base per-bar volatility (fraction) */
+const rangeVol = {
+  "1m": 0.0009, "5m": 0.0016, "15m": 0.0025, "1h": 0.004, "4h": 0.007,
+  "1D": 0.012, "1W": 0.025, "1M": 0.04, "3M": 0.055, "1Y": 0.07
+};
+/* Symbol-specific vol multipliers */
+const symbolVolMult = {
+  "AAPL":0.9,"MSFT":0.85,"GOOGL":1.0,"AMZN":1.15,"NVDA":1.7,"META":1.3,
+  "TSLA":1.9,"JPM":0.95,"V":0.75,"JNJ":0.55,"WMT":0.65,"PG":0.5,
+  "XOM":1.1,"UNH":0.9,"HD":0.95,"BAC":1.2,"KO":0.45,"DIS":1.15,
+  "NFLX":1.4,"AMD":1.65,"INTC":1.35,"CRM":1.25,
+  "SPY":0.7,"QQQ":0.95,"IWM":1.05,"VTI":0.7,"VOO":0.7,"GLD":0.75,
+  "TLT":0.85,"EFA":0.9,"EEM":1.2,"XLK":1.05,"XLF":1.0,"ARKK":1.8,
+  "BTC-USD":1.6,"ETH-USD":1.9,"SOL-USD":2.4,"XRP-USD":2.2,"DOGE-USD":2.8,
+  "ADA-USD":2.3,"AVAX-USD":2.5,"LINK-USD":2.2,
+  "EUR-USD":0.25,"GBP-USD":0.3,"USD-JPY":0.28,"AUD-USD":0.35,
+  "USD-CAD":0.28,"USD-CHF":0.25,"NZD-USD":0.38,"EUR-GBP":0.22
+};
+
+function mulberry32(a){
+  return function(){
+    let t = a += 0x6D2B79F5;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function gauss(rng){
+  let u=0,v=0;
+  while(u===0) u=rng();
+  while(v===0) v=rng();
+  return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);
+}
+
+function genCandles(endPrice, key, count, symbol){
+  const n = count || rangeBars[key] || 90;
+  const baseVol = rangeVol[key] || 0.02;
+  const step = rangeStepMs[key] || 60e3;
+  const sym = symbol || (asset && asset[0]) || "X";
+  const target = (endPrice!=null && isFinite(endPrice)) ? endPrice : (state.prices[sym] || (asset && asset[2]) || 100);
+  const vMult = symbolVolMult[sym] || 1;
+  const vol = baseVol * vMult;
+
+  let seed = 2166136261;
+  const seedStr = sym + "|" + key + "|" + Math.round(target*100);
+  for(let i=0;i<seedStr.length;i++){ seed ^= seedStr.charCodeAt(i); seed = Math.imul(seed, 16777619); }
+  const rng = mulberry32(seed >>> 0);
+
+  const regimes = [];
+  let i0 = 0;
+  while(i0 < n){
+    const len = Math.max(6, Math.floor(8 + rng()*18));
+    const kind = rng();
+    let regime;
+    if(kind < 0.38) regime = {type:"range", drift:0, volScale:0.7};
+    else if(kind < 0.58) regime = {type:"up", drift: vol*0.35, volScale:1.0};
+    else if(kind < 0.78) regime = {type:"down", drift: -vol*0.35, volScale:1.05};
+    else regime = {type:"chop", drift:0, volScale:1.35};
+    regimes.push({from:i0, to:Math.min(n, i0+len), ...regime});
+    i0 += len;
+  }
+  function regimeAt(i){
+    for(const r of regimes) if(i>=r.from && i<r.to) return r;
+    return regimes[regimes.length-1];
+  }
+
+  let p = target * (1 + (rng()-0.5)*vol*6);
+  p = Math.max(0.0001, p);
+  const raw = [];
+  const now = Date.now();
+  let t = now - n * step;
+  const intraday = ["1m","5m","15m","1h","4h"].includes(key);
+
+  for(let i=0;i<n;i++){
+    const reg = regimeAt(i);
+    let shock = gauss(rng);
+    if(rng() < 0.04) shock *= 2.8 + rng()*2;
+    if(rng() < 0.015) shock *= -1 * (2.5 + rng()*3);
+
+    const localVol = vol * reg.volScale * (0.75 + rng()*0.55);
+    let ret = reg.drift + localVol * shock;
+
+    if(i > 8){
+      const look = raw.slice(-8).reduce((s,b)=>s+b.c,0)/8;
+      ret += (look - p) / p * 0.04 * (reg.type==="range" || reg.type==="chop" ? 1.2 : 0.4);
+    }
+
+    const o = p;
+    let c = Math.max(0.0001, o * (1 + ret));
+    const wickMult = localVol * (0.6 + rng()*1.4);
+    let hiExtra = Math.abs(gauss(rng)) * o * wickMult * 0.55;
+    let loExtra = Math.abs(gauss(rng)) * o * wickMult * 0.55;
+    if(rng() < 0.08){
+      if(rng() < 0.5) hiExtra *= 2.5 + rng()*2;
+      else loExtra *= 2.5 + rng()*2;
+    }
+    const h = Math.max(o, c) + hiExtra;
+    const l = Math.max(0.0001, Math.min(o, c) - loExtra);
+
+    let sess = 1;
+    if(intraday){
+      const phase = (i % 48) / 48;
+      sess = 0.55 + 0.9 * Math.pow(Math.abs(phase - 0.5)*2, 1.4);
+    } else {
+      sess = 0.7 + rng()*0.6;
+      if(rng() < 0.07) sess *= 1.8 + rng()*1.5;
+    }
+    const moveFactor = 1 + Math.min(3, Math.abs(ret) / (vol || 0.01) * 0.45);
+    const noise = 0.65 + rng()*0.7;
+    const baseV = 800 + Math.floor(rng()*4200);
+    const v = Math.max(50, Math.round(baseV * sess * moveFactor * noise * (0.5 + vMult*0.5)));
+
+    raw.push({t, o, h, l, c, v});
+    p = c;
+    t += step;
+  }
+
+  const lastC = raw[raw.length-1].c || target;
+  const scale = lastC > 0 ? target / lastC : 1;
+  return raw.map(bar=>{
+    const o = bar.o * scale, h = bar.h * scale, l = bar.l * scale, c = bar.c * scale;
+    return {t:bar.t, o, h:Math.max(o,c,h), l:Math.min(o,c,l), c, v:bar.v};
+  });
+}
+
+function refreshCandles(){
+  const endPx = state.prices[asset[0]] != null ? state.prices[asset[0]] : asset[2];
+  candles = genCandles(endPx, rangeKey, null, asset[0]);
+  // Ensure catalog/asset reflect the stable last price
+  const last = candles.at(-1);
+  if(last){
+    rememberPrice(asset[0], last.c);
+    asset[2] = last.c;
+  }
+  zoomVisible = null;
+  updateZoomLabel();
+}
+
+/* ========== INDICATORS ========== */
+function sma(arr, n){
+  const r = new Array(arr.length).fill(null);
+  let s = 0;
+  for(let i=0;i<arr.length;i++){
+    s += arr[i];
+    if(i>=n) s -= arr[i-n];
+    if(i>=n-1) r[i] = s/n;
+  }
+  return r;
+}
+function ema(arr, n){
+  const r = new Array(arr.length).fill(null);
+  const k = 2/(n+1);
+  let prev = null;
+  for(let i=0;i<arr.length;i++){
+    if(prev===null){ if(i>=n-1){ let s=0; for(let j=i-n+1;j<=i;j++) s+=arr[j]; prev=s/n; r[i]=prev; } }
+    else { prev = arr[i]*k + prev*(1-k); r[i]=prev; }
+  }
+  return r;
+}
+function rsi(closes, n=14){
+  const r = new Array(closes.length).fill(null);
+  let gains=0, losses=0;
+  for(let i=1;i<closes.length;i++){
+    const d = closes[i]-closes[i-1];
+    if(i<=n){ gains += Math.max(d,0); losses += Math.max(-d,0); if(i===n){ r[i]=100-100/(1+(gains/n)/(losses/n||1e-9)); } }
+    else {
+      gains = (gains*(n-1)+Math.max(d,0))/n;
+      losses = (losses*(n-1)+Math.max(-d,0))/n;
+      r[i]=100-100/(1+(gains)/(losses||1e-9));
+    }
+  }
+  return r;
+}
+
+/* ========== CHART DRAW (with zoom) ========== */
+function visibleSeries(series){
+  const data = series || candles;
+  if(!zoomVisible || zoomVisible >= data.length) return data;
+  return data.slice(-zoomVisible);
+}
+
+function formatAxisTime(ts, key){
+  const d = new Date(ts);
+  if(!isFinite(ts)) return "";
+  const pad2 = n => String(n).padStart(2,"0");
+  const intraday = ["1m","5m","15m","1h","4h"].includes(key);
+  if(intraday){
+    return pad2(d.getHours())+":"+pad2(d.getMinutes());
+  }
+  if(key==="1D" || key==="1W"){
+    return (d.getMonth()+1)+"/"+d.getDate();
+  }
+  return (d.getMonth()+1)+"/"+String(d.getFullYear()).slice(2);
+}
+
+function drawChart(canvasId, series, opts={}){
+  const cv = $(canvasId);
+  if(!cv) return;
+  const ctx = cv.getContext("2d");
+  const box = cv.getBoundingClientRect();
+  const dpr = devicePixelRatio||1;
+  cv.width = box.width*dpr; cv.height = box.height*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const w=box.width, h=box.height;
+  const padL=40, padR=14, padT=14, padB=30;
+  const full = series || candles;
+  const data = (opts.noZoom ? full : visibleSeries(full));
+  if(!data.length) return;
+
+  const closes = data.map(x=>x.c);
+  const highs = data.map(x=>x.h);
+  const lows = data.map(x=>x.l);
+  let min = Math.min(...lows), max = Math.max(...highs);
+  const padY = (max-min)*0.08 || 1;
+  min-=padY; max+=padY;
+
+  const xAt = i => padL + i*(w-padL-padR)/Math.max(data.length-1,1);
+  const yAt = v => padT + (1-(v-min)/(max-min||1))*(h-padT-padB);
+
+  ctx.strokeStyle="#1e2d3c"; ctx.lineWidth=1;
+  ctx.fillStyle="#6a7f92"; ctx.font="10px system-ui"; ctx.textAlign="right";
+  for(let i=0;i<5;i++){
+    const yy = padT + i*(h-padT-padB)/4;
+    ctx.beginPath(); ctx.moveTo(padL,yy); ctx.lineTo(w-padR,yy); ctx.stroke();
+    const val = max - (max-min)*i/4;
+    const dp = val>=100?1: val>=1?2:4;
+    ctx.fillText(val.toFixed(dp), padL-5, yy+3);
+  }
+
+  const axisKey = opts.rangeKey || rangeKey;
+  const approxLabels = Math.max(3, Math.min(8, Math.floor(w/90)));
+  const tStep = Math.max(1, Math.floor((data.length-1)/approxLabels));
+  ctx.textAlign="center";
+  ctx.fillStyle="#6a7f92";
+  for(let i=0;i<data.length;i+=tStep){
+    const x = xAt(i);
+    ctx.beginPath(); ctx.moveTo(x, h-padB); ctx.lineTo(x, h-padB+4); ctx.stroke();
+    ctx.fillText(formatAxisTime(data[i].t, axisKey), x, h-padB+16);
+  }
+  if((data.length-1) % tStep !== 0){
+    const i = data.length-1;
+    const x = xAt(i);
+    ctx.beginPath(); ctx.moveTo(x, h-padB); ctx.lineTo(x, h-padB+4); ctx.stroke();
+    ctx.fillText(formatAxisTime(data[i].t, axisKey), x, h-padB+16);
+  }
+
+  if(opts.volume!==false && showVol){
+    const vmax = Math.max(...data.map(x=>x.v),1);
+    const barW = Math.max(2, Math.min(6, (w-padL-padR)/data.length * 0.7));
+    data.forEach((c,i)=>{
+      const x = xAt(i);
+      const bh = (c.v/vmax)*(h*0.16);
+      ctx.fillStyle = c.c>=c.o ? "rgba(59,214,160,.28)" : "rgba(255,116,128,.28)";
+      ctx.fillRect(x-barW/2, h-padB-bh, barW, bh);
+    });
+  }
+
+  const bodyW = Math.max(3, Math.min(7, (w-padL-padR)/Math.max(data.length,1) * 0.55));
+  data.forEach((c,i)=>{
+    const x = xAt(i);
+    const up = c.c>=c.o;
+    ctx.strokeStyle = up ? "#3bd6a0" : "#ff7480";
+    ctx.fillStyle = up ? "#3bd6a0" : "#ff7480";
+    ctx.beginPath(); ctx.moveTo(x,yAt(c.h)); ctx.lineTo(x,yAt(c.l)); ctx.stroke();
+    const y1=yAt(Math.max(c.o,c.c)), y2=yAt(Math.min(c.o,c.c));
+    ctx.fillRect(x-bodyW/2, y1, bodyW, Math.max(1,y2-y1));
+  });
+
+  if(showSMA && !opts.noIndicators){
+    const s = sma(closes,20);
+    ctx.strokeStyle="#79baff"; ctx.lineWidth=1.5; ctx.beginPath();
+    let started=false;
+    s.forEach((v,i)=>{ if(v==null) return; const x=xAt(i),y=yAt(v); if(!started){ ctx.moveTo(x,y); started=true; } else ctx.lineTo(x,y); });
+    ctx.stroke();
+  }
+  if(showEMA && !opts.noIndicators){
+    const e = ema(closes,9);
+    ctx.strokeStyle="#f1c66d"; ctx.lineWidth=1.5; ctx.beginPath();
+    let started=false;
+    e.forEach((v,i)=>{ if(v==null) return; const x=xAt(i),y=yAt(v); if(!started){ ctx.moveTo(x,y); started=true; } else ctx.lineTo(x,y); });
+    ctx.stroke();
+  }
+
+  if(showSR && !opts.noIndicators){
+    const recent = data.slice(-40);
+    const hi = Math.max(...recent.map(x=>x.h));
+    const lo = Math.min(...recent.map(x=>x.l));
+    ctx.fillStyle="rgba(241,198,109,.12)";
+    ctx.fillRect(padL, yAt(hi)-6, w-padL-padR, 12);
+    ctx.fillStyle="rgba(121,186,255,.12)";
+    ctx.fillRect(padL, yAt(lo)-6, w-padL-padR, 12);
+  }
+
+  (opts.annotations!==false ? annotations : []).forEach(a=>{
+    const y = yAt(a.price);
+    ctx.strokeStyle = a.color || "#f1c66d";
+    ctx.lineWidth = a.type==="range" ? 1 : 1.5;
+    ctx.setLineDash(a.type==="marker" ? [4,3] : []);
+    if(a.type==="range" && a.price2!=null){
+      const y2 = yAt(a.price2);
+      ctx.fillStyle = (a.color||"#f1c66d")+"22";
+      ctx.fillRect(padL, Math.min(y,y2), w-padL-padR, Math.abs(y2-y));
+      ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(w-padR,y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(padL,y2); ctx.lineTo(w-padR,y2); ctx.stroke();
+    } else {
+      ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(w-padR,y); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    if(a.label){
+      ctx.fillStyle = a.color || "#f1c66d";
+      ctx.font = "11px system-ui";
+      ctx.textAlign = "left";
+      ctx.fillText(a.label, padL+4, y-4);
+    }
+  });
+}
+
+function renderChart(){
+  drawChart("priceChart", candles);
+  updateAnnLegend();
+  const last = candles.at(-1);
+  if(last){
+    $("lastPrice").textContent = usd(last.c);
+    let chg = 0, chgLabel = "";
+    if(candles.length >= 2){
+      const prev = candles[candles.length-2];
+      chg = prev.c ? ((last.c - prev.c)/prev.c)*100 : 0;
+      chgLabel = "bar";
+    } else if(candles[0]){
+      chg = ((last.c-candles[0].o)/candles[0].o)*100;
+      chgLabel = "period";
+    }
+    const first = candles[0];
+    const periodChg = first ? ((last.c-first.o)/first.o)*100 : 0;
+    $("dailyChange").textContent = (chg>=0?"+":"")+chg.toFixed(2)+"%";
+    $("dailyChange").title = (chgLabel==="bar" ? "Last bar vs prior close" : "Period change") +
+      (candles.length>2 ? ` · Window: ${(periodChg>=0?"+":"")+periodChg.toFixed(2)}%` : "");
+    $("dailyChange").className = chg>=0 ? "pos" : "neg";
+    const dp = last.c >= 100 ? 2 : last.c >= 1 ? 4 : 6;
+    $("ohlc").textContent = `O ${last.o.toFixed(dp)}  H ${last.h.toFixed(dp)}  L ${last.l.toFixed(dp)}  C ${last.c.toFixed(dp)}`;
+    $("assetTitle").textContent = `${asset[1]} · ${asset[0]}`;
+  }
+  coach();
+}
+
+function updateAnnLegend(){
+  const el = $("annLegend");
+  if(!annotations.length){ el.innerHTML=""; return; }
+  el.innerHTML = annotations.map(a=>{
+    const id = a.id || "";
+    const lab = a.label || a.type;
+    const px = a.price!=null ? " @ "+Number(a.price).toFixed(2) : "";
+    return `<span class="ann-item" data-ann-id="${id}" title="Click × to remove this one only"><i style="background:${a.color||'#f1c66d'}"></i>${lab}${px}<button type="button" class="ann-x" data-remove-ann="${id}" aria-label="Remove">×</button></span>`;
+  }).join("");
+  el.querySelectorAll("[data-remove-ann]").forEach(btn=>{
+    btn.onclick = e=>{
+      e.stopPropagation();
+      removeAnnotationById(btn.dataset.removeAnn);
+    };
+  });
+}
+
+function updateZoomLabel(){
+  const el = $("zoomLabel");
+  if(!el) return;
+  if(!zoomVisible || zoomVisible >= candles.length) el.textContent = "View: full";
+  else el.textContent = `View: last ${zoomVisible} bars`;
+}
+
+function zoomIn(){
+  const cur = zoomVisible || candles.length;
+  zoomVisible = Math.max(20, Math.floor(cur * 0.65));
+  updateZoomLabel();
+  renderChart();
+}
+function zoomOut(){
+  if(!zoomVisible) return;
+  zoomVisible = Math.min(candles.length, Math.floor(zoomVisible * 1.5));
+  if(zoomVisible >= candles.length) zoomVisible = null;
+  updateZoomLabel();
+  renderChart();
+}
+function zoomReset(){
+  zoomVisible = null;
+  updateZoomLabel();
+  renderChart();
+}
+
+function lastPrice(){ return candles.length ? candles.at(-1).c : (state.prices[asset[0]] || asset[2]); }
+
+function quoteFor(sym){
+  if(sym === asset[0]) return lastPrice();
+  if(state.prices[sym] != null) return state.prices[sym];
+  const row = Object.values(catalog).flat().find(x=>x[0]===sym);
+  return row ? row[2] : 0;
+}
+
+function positionValue(){
+  return Object.values(state.positions).reduce((s,p)=> s + p.qty * quoteFor(p.symbol), 0);
+}
+
+function renderAccount(){
+  const mv = positionValue();
+  Object.values(state.positions).forEach(p=>{
+    p.last = quoteFor(p.symbol);
+  });
+  const equity = state.cash + mv;
+  const start = 1000;
+  const ret = equity - start;
+  $("equity").textContent = usd(equity);
+  $("return").textContent = `${usd(ret)} · ${((ret/start)*100).toFixed(2)}%`;
+  $("return").className = ret>=0 ? "muted pos" : "muted neg";
+  $("cash").textContent = usd(state.cash);
+  $("marketValue").textContent = usd(mv);
+  const realized = state.history.reduce((s,h)=>s+(h.pnl||0),0);
+  $("realized").textContent = usd(realized);
+  $("realized").className = realized>=0 ? "pos" : "neg";
+  renderPositions();
+  renderWatch();
+}
+
+function renderPositions(){
+  const rows = Object.values(state.positions);
+  $("positionCount").textContent = rows.length + " position" + (rows.length!==1?"s":"");
+  $("positions").innerHTML = rows.map(p=>{
+    const px = quoteFor(p.symbol);
+    const upl = (px - p.avg) * p.qty;
+    return `<tr>
+      <td>${p.symbol}</td><td>${p.qty}</td><td>${usd(p.avg)}</td><td>${usd(px)}</td>
+      <td class="${upl>=0?"pos":"neg"}">${usd(upl)}</td>
+      <td>${p.sl?usd(p.sl):"—"}</td><td>${p.tp?usd(p.tp):"—"}</td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="7" class="muted">No open positions</td></tr>`;
+}
+
+function renderWatch(){
+  $("watchlist").innerHTML = state.watch.map(sym=>{
+    const px = quoteFor(sym);
+    return `<div class="row" style="margin:4px 0"><span>${sym}</span><strong>${usd(px)}</strong></div>`;
+  }).join("") || `<span class="muted">Empty</span>`;
+}
+
+function setSide(s){
+  side = s;
+  $("buyBtn").classList.toggle("active", s==="BUY");
+  $("sellBtn").classList.toggle("active", s==="SELL");
+  $("submitOrder").textContent = "Place paper " + s.toLowerCase();
+  $("submitOrder").className = s==="BUY" ? "primary" : "danger";
+  updateEstimate();
+}
+function setOrderFields(){
+  const t = $("orderType").value;
+  $("triggerField").classList.toggle("hidden", t==="Market" || t==="Limit");
+  $("limitField").classList.toggle("hidden", t==="Market" || t==="Stop");
+  $("triggerLabel").textContent = t==="Stop-limit" ? "Stop trigger" : "Trigger price";
+  updateEstimate();
+}
+function updateEstimate(){
+  const q = +$("qty").value || 0;
+  const px = lastPrice();
+  const model = $("execModel").value;
+  const spread = model==="tight"?0.0002: model==="wide"?0.0012:0.0005;
+  const est = q * px * (1 + (side==="BUY"?spread:-spread));
+  $("estimate").textContent = usd(est);
+}
+function submitOrder(){
+  const q = +$("qty").value;
+  if(!q || q<=0){ msg("Enter a positive quantity."); return; }
+  const px = lastPrice();
+  const model = $("execModel").value;
+  const spread = model==="tight"?0.0002: model==="wide"?0.0012:0.0005;
+  const fill = px * (1 + (side==="BUY"?spread:-spread));
+  const cost = q * fill;
+  if(side==="BUY"){
+    if(cost > state.cash){ msg("Insufficient paper cash."); return; }
+    state.cash -= cost;
+    const pos = state.positions[asset[0]] || {symbol:asset[0], qty:0, avg:0};
+    const newQty = pos.qty + q;
+    pos.avg = (pos.avg*pos.qty + fill*q) / newQty;
+    pos.qty = newQty;
+    state.positions[asset[0]] = pos;
+    state.history.push({date:new Date().toISOString().slice(0,16), symbol:asset[0], side:"BUY", qty:q, price:fill, pnl:0, note:""});
+    msg(`Paper buy filled ${q} ${asset[0]} @ ${usd(fill)}`);
+  } else {
+    const pos = state.positions[asset[0]];
+    if(!pos || pos.qty < q){ msg("Not enough units to sell."); return; }
+    const pnl = (fill - pos.avg) * q;
+    state.cash += cost;
+    pos.qty -= q;
+    if(pos.qty <= 1e-12) delete state.positions[asset[0]];
+    else state.positions[asset[0]] = pos;
+    state.history.push({date:new Date().toISOString().slice(0,16), symbol:asset[0], side:"SELL", qty:q, price:fill, pnl, note:""});
+    msg(`Paper sell filled ${q} ${asset[0]} @ ${usd(fill)} · P/L ${usd(pnl)}`);
+  }
+  save();
+  renderAll();
+}
+function msg(t){ $("orderMsg").textContent = t; }
+
+function monitorProtective(){
+  Object.values(state.positions).forEach(p=>{
+    const px = quoteFor(p.symbol);
+    if(!px) return;
+    if(p.sl && px <= p.sl) forceClose(p, px, "Stop loss");
+    if(p.tp && px >= p.tp) forceClose(p, px, "Take profit");
+  });
+}
+function forceClose(p, px, label){
+  const pnl = (px - p.avg) * p.qty;
+  state.cash += p.qty * px;
+  state.history.push({date:new Date().toISOString().slice(0,16), symbol:p.symbol, side:"AUTO SELL ("+label+")", qty:p.qty, price:px, pnl, note:"Simulated protective exit"});
+  delete state.positions[p.symbol];
+  save();
+  msg(`${label} triggered for ${p.symbol}`);
+  renderAll();
+}
+
+/* ========== CONTEXT MENU / ANNOTATIONS ========== */
+const ctxMenu = $("ctxMenu");
+let ctxPrice = null;
+
+function priceFromY(canvas, clientY){
+  const rect = canvas.getBoundingClientRect();
+  const y = clientY - rect.top;
+  const h = rect.height;
+  const padT=14, padB=30;
+  const data = visibleSeries(candles);
+  if(!data.length) return lastPrice();
+  const highs = data.map(x=>x.h), lows = data.map(x=>x.l);
+  let min = Math.min(...lows), max = Math.max(...highs);
+  const padY = (max-min)*0.08||1; min-=padY; max+=padY;
+  const ratio = 1 - (y-padT)/(h-padT-padB);
+  return min + Math.max(0, Math.min(1, ratio))*(max-min);
+}
+
+function showCtx(x, y, price){
+  ctxPrice = price;
+  ctxMenu.style.left = Math.min(x, window.innerWidth-220) + "px";
+  ctxMenu.style.top = Math.min(y, window.innerHeight-260) + "px";
+  ctxMenu.classList.add("show");
+}
+function hideCtx(){ ctxMenu.classList.remove("show"); }
+
+$("priceChart").addEventListener("contextmenu", e=>{
+  e.preventDefault();
+  const price = priceFromY(e.target, e.clientY);
+  showCtx(e.clientX, e.clientY, price);
+});
+
+let touchTimer = null, lastTap = 0;
+$("priceChart").addEventListener("touchstart", e=>{
+  if(e.touches.length!==1) return;
+  const t = e.touches[0];
+  const now = Date.now();
+  if(now - lastTap < 320){
+    e.preventDefault();
+    const price = priceFromY(e.target, t.clientY);
+    showCtx(t.clientX, t.clientY, price);
+  }
+  lastTap = now;
+  touchTimer = setTimeout(()=>{
+    const price = priceFromY(e.target, t.clientY);
+    showCtx(t.clientX, t.clientY, price);
+  }, 550);
+});
+$("priceChart").addEventListener("touchend", ()=> clearTimeout(touchTimer));
+$("priceChart").addEventListener("touchmove", ()=> clearTimeout(touchTimer));
+
+$("priceChart").addEventListener("wheel", e=>{
+  e.preventDefault();
+  if(e.deltaY < 0) zoomIn();
+  else zoomOut();
+}, {passive:false});
+
+document.addEventListener("click", e=>{
+  if(!ctxMenu.contains(e.target)) hideCtx();
+});
+
+let annIdSeq = 1;
+function nextAnnId(){ return "a"+(annIdSeq++); }
+
+ctxMenu.querySelectorAll("[data-tool]").forEach(btn=>{
+  btn.onclick = ()=>{
+    const tool = btn.dataset.tool;
+    hideCtx();
+    if(tool==="clear"){ annotations=[]; updateAnnLegend(); renderChart(); return; }
+    if(tool==="removeNearest"){
+      if(!annotations.length || ctxPrice==null){ msg("No annotations to remove."); return; }
+      let best=-1, bestDist=Infinity;
+      annotations.forEach((a,i)=>{
+        const d1 = Math.abs(a.price - ctxPrice);
+        const d2 = a.price2!=null ? Math.abs(a.price2 - ctxPrice) : Infinity;
+        const d = Math.min(d1,d2);
+        if(d < bestDist){ bestDist=d; best=i; }
+      });
+      if(best>=0){
+        const removed = annotations.splice(best,1)[0];
+        msg("Removed " + (removed.label||removed.type));
+        updateAnnLegend(); renderChart();
+      }
+      return;
+    }
+    if(tool==="range"){
+      if(pendingTool==="range" && annotations.length && annotations.at(-1).type==="range" && annotations.at(-1).price2==null){
+        annotations.at(-1).price2 = ctxPrice;
+        annotations.at(-1).label = "Range";
+      } else {
+        annotations.push({id:nextAnnId(), type:"range", price:ctxPrice, price2:null, color:"#f1c66d", label:"Range…"});
+        pendingTool = "range";
+        msg("Click again (right-click) to set the other side of the range.");
+        return;
+      }
+      pendingTool = null;
+    } else if(tool==="marker"){
+      annotations.push({id:nextAnnId(), type:"marker", price:ctxPrice, color:"#79baff", label:"Marker"});
+    } else if(tool==="hline"){
+      annotations.push({id:nextAnnId(), type:"hline", price:ctxPrice, color:"#9db0c1", label:"Level"});
+    } else if(tool==="buy"){
+      annotations.push({id:nextAnnId(), type:"buy", price:ctxPrice, color:"#3bd6a0", label:"Auto-buy"});
+      const pos = state.positions[asset[0]];
+      if(pos) pos.sl = null; // educational only — auto levels are visual
+    } else if(tool==="sell"){
+      annotations.push({id:nextAnnId(), type:"sell", price:ctxPrice, color:"#ff7480", label:"Auto-sell"});
+    }
+    updateAnnLegend();
+    renderChart();
+  };
+});
+let pendingTool = null;
+$("clearAnnotations").onclick = ()=>{ annotations=[]; updateAnnLegend(); renderChart(); };
+
+function removeAnnotationById(id){
+  annotations = annotations.filter(a=>a.id!==id);
+  updateAnnLegend();
+  renderChart();
+}
+
+/* ========== MULTI TF ========== */
+const TF_LABELS = {"1m":"1 minute","5m":"5 minute","15m":"15 minute","1h":"1 hour","4h":"4 hour","1D":"1 day","1W":"1 week","1M":"1 month","3M":"3 month","1Y":"1 year"};
+
+function syncMultiTfPicker(){
+  const selected = new Set(state.multiTFs || []);
+  document.querySelectorAll("[data-mtf]").forEach(b=>{
+    b.classList.toggle("active", selected.has(b.dataset.mtf));
+  });
+}
+
+function renderMulti(){
+  const grid = $("multiGrid");
+  if(!grid) return;
+  let tfs = (state.multiTFs || []).slice(0,4);
+  if(!tfs.length) tfs = ["1m","5m","15m","1h"];
+  grid.className = "multi-grid" + (tfs.length===1 ? " one" : tfs.length===3 ? " three" : "");
+  const endPx = state.prices[asset[0]] != null ? state.prices[asset[0]] : asset[2];
+  grid.innerHTML = tfs.map((key,i)=>{
+    const id = "mc_"+key+"_"+i;
+    return `<div class="multi-panel card" style="padding:10px">
+      <h3>${TF_LABELS[key]||key}</h3>
+      <div class="chart"><canvas id="${id}"></canvas></div>
+    </div>`;
+  }).join("");
+  // draw after DOM insert
+  requestAnimationFrame(()=>{
+    tfs.forEach((key,i)=>{
+      const id = "mc_"+key+"_"+i;
+      const series = genCandles(endPx, key, null, asset[0]);
+      drawChart(id, series, {annotations:false, volume:true, noZoom:true, rangeKey:key, noIndicators:true});
+    });
+  });
+}
+
+$("toggleMulti").onclick = ()=>{
+  multiMode = !multiMode;
+  $("singleChartLayout").classList.toggle("hidden", multiMode);
+  $("multiChartLayout").classList.toggle("hidden", !multiMode);
+  $("toggleMulti").classList.toggle("active", multiMode);
+  if(multiMode){
+    $("multiAsset").innerHTML = catalog[market].map(x=>`<option value="${x[0]}">${x[0]}</option>`).join("");
+    $("multiAsset").value = asset[0];
+    syncMultiTfPicker();
+    renderMulti();
+  }
+};
+$("multiExit").onclick = ()=>{ multiMode=false; $("toggleMulti").click(); };
+$("multiAsset").onchange = ()=>{
+  asset = catalog[market].find(a=>a[0]===$("multiAsset").value) || asset;
+  renderMulti();
+};
+
+document.getElementById("multiTfPicker")?.addEventListener("click", e=>{
+  const b = e.target.closest("[data-mtf]");
+  if(!b) return;
+  const key = b.dataset.mtf;
+  let tfs = (state.multiTFs || []).slice();
+  if(tfs.includes(key)){
+    if(tfs.length<=1){ msg("Keep at least one timeframe selected."); return; }
+    tfs = tfs.filter(x=>x!==key);
+  } else {
+    if(tfs.length>=4){ msg("You can open up to 4 timeframes at once."); return; }
+    tfs.push(key);
+  }
+  // keep a sensible order
+  const order = ["1m","5m","15m","1h","4h","1D","1W","1M","3M","1Y"];
+  tfs.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+  state.multiTFs = tfs;
+  save();
+  syncMultiTfPicker();
+  if(multiMode) renderMulti();
+});
+
+$("zoomIn").onclick = zoomIn;
+$("zoomOut").onclick = zoomOut;
+$("zoomReset").onclick = zoomReset;
+
+/* ========== LIVE CRYPTO (Coinbase) ========== */
+function connectCrypto(){
+  if(!("WebSocket" in window)){ $("cryptoStatus").textContent="WebSocket unavailable"; return; }
+  if(liveSocket) liveSocket.close();
+  const pair = asset[0];
+  if(!pair.endsWith("-USD") || market!=="crypto"){
+    $("cryptoStatus").textContent="Select a crypto USD pair first.";
+    return;
+  }
+  try{
+    liveSocket = new WebSocket("wss://ws-feed.exchange.coinbase.com");
+    liveSocket.onopen = ()=>{
+      liveSocket.send(JSON.stringify({type:"subscribe", product_ids:[pair], channels:["ticker"]}));
+      $("cryptoStatus").textContent = "Connected to Coinbase public ticker for " + pair;
+      $("feedStatus").textContent = "LIVE";
+      $("feedStatus").classList.add("live");
+      liveMode = true;
+      stopSimLive();
+    };
+    liveSocket.onmessage = e=>{
+      let d; try{ d=JSON.parse(e.data); }catch(_){ return; }
+      if(d.type==="ticker" && d.product_id===pair && d.price){
+        const p = +d.price;
+        const old = candles.at(-1);
+        if(old){ old.c=p; old.h=Math.max(old.h,p); old.l=Math.min(old.l,p); }
+        rememberPrice(pair, p);
+        asset[2]=p;
+        $("quoteTime").textContent = "Live Coinbase · " + new Date().toLocaleTimeString();
+        renderChart();
+        renderAccount();
+        monitorProtective();
+      }
+    };
+    liveSocket.onerror = ()=> $("cryptoStatus").textContent="Connection error. Demo remains available.";
+    liveSocket.onclose = ()=>{
+      liveMode=false;
+      if(market==="crypto"){
+        $("feedStatus").textContent="DEMO DATA";
+        $("feedStatus").classList.remove("live");
+      }
+    };
+  }catch(err){ $("cryptoStatus").textContent="Could not connect: "+err.message; }
+}
+
+function autoLive(){
+  if(market==="crypto" && asset[0].endsWith("-USD")){
+    connectCrypto();
+  } else {
+    if(liveSocket){ liveSocket.close(); liveSocket=null; }
+    liveMode=false;
+    startSimLive();
+  }
+}
+
+/* ========== SIMULATED LIVE for stocks / ETFs / forex ========== */
+function startSimLive(){
+  stopSimLive();
+  if(!simLiveOn || market==="crypto") return;
+  $("feedStatus").textContent = "SIM LIVE";
+  $("feedStatus").classList.add("live");
+  $("simLiveStatus").textContent = "Sim-live for non-crypto: on";
+  $("quoteTime").textContent = "Simulated live · " + new Date().toLocaleTimeString();
+  simLiveTimer = setInterval(()=>{
+    if(market==="crypto" || !simLiveOn) return;
+    const baseVol = rangeVol[rangeKey] || 0.01;
+    const vMult = symbolVolMult[asset[0]] || 1;
+    let shock = (Math.random()+Math.random()+Math.random()+Math.random()+Math.random()+Math.random()-3)/1.5;
+    if(Math.random() < 0.06) shock *= 2.5 + Math.random()*2;
+    const tick = shock * baseVol * vMult * 0.12 * asset[2];
+    const p = Math.max(0.0001, lastPrice() + tick);
+    const old = candles.at(-1);
+    if(old){ old.c=p; old.h=Math.max(old.h,p); old.l=Math.min(old.l,p); }
+    rememberPrice(asset[0], p);
+    asset[2]=p;
+    // mild drift on other symbols in same market for watchlist feel
+    catalog[market].forEach(r=>{
+      if(r[0]===asset[0]) return;
+      const np = Math.max(0.0001, (state.prices[r[0]] ?? r[2]) * (1 + (Math.random()-0.5)*0.0003));
+      rememberPrice(r[0], np);
+    });
+    // throttle saves so we don't thrash localStorage every tick
+    if(!window._vantiqPriceSave || Date.now()-window._vantiqPriceSave > 4000){
+      window._vantiqPriceSave = Date.now();
+      save();
+    }
+    $("quoteTime").textContent = "Simulated live · " + new Date().toLocaleTimeString();
+    renderChart();
+    renderAccount();
+    monitorProtective();
+  }, 2200);
+}
+function stopSimLive(){
+  if(simLiveTimer){ clearInterval(simLiveTimer); simLiveTimer=null; }
+}
+
+function toggleSimLive(){
+  simLiveOn = !simLiveOn;
+  state.simLiveOn = simLiveOn;
+  save();
+  if(simLiveOn && market!=="crypto"){
+    startSimLive();
+    $("simLiveStatus").textContent = "Sim-live for non-crypto: on";
+  } else {
+    stopSimLive();
+    $("feedStatus").textContent = "DEMO DATA";
+    $("feedStatus").classList.remove("live");
+    $("simLiveStatus").textContent = "Sim-live for non-crypto: off";
+  }
+}
+
+/* ========== COACH ========== */
+function coach(){
+  if(!candles.length){ $("coachText").textContent="Load a chart first."; return; }
+  const closes = candles.map(x=>x.c);
+  const r = rsi(closes);
+  const lastR = r.filter(x=>x!=null).at(-1);
+  const sma20 = sma(closes,20).filter(x=>x!=null).at(-1);
+  const last = closes.at(-1);
+  const trend = sma20!=null ? (last>sma20?"above its 20-bar average (recent strength vs that window)":"below its 20-bar average (recent softness vs that window)") : "—";
+  const mom = lastR==null?"—": lastR>60?"elevated RSI-style momentum": lastR<40?"subdued RSI-style momentum":"mid-range momentum";
+  $("coachText").textContent = `${asset[0]} is ${trend}. Momentum read: ${mom}${lastR!=null?" (RSI≈"+lastR.toFixed(0)+")":""}. Descriptive only — not a forecast or recommendation.`;
+}
+function sizeCalc(){
+  const bal=+$("riskBalance").value||0, pct=+$("riskPercent").value||0;
+  const entry=+$("riskEntry").value, stop=+$("riskStop").value;
+  if(!entry||!stop||entry===stop){ $("sizeResult").textContent="—"; return; }
+  const riskAmt = bal*(pct/100);
+  const perUnit = Math.abs(entry-stop);
+  const units = riskAmt/perUnit;
+  $("sizeResult").textContent = `≈ ${units.toFixed(4)} units · risking ~${usd(riskAmt)} if stop hits`;
+}
+function rrCalc(){
+  const entry=+$("riskEntry").value, stop=+$("riskStop").value, tgt=+$("rrTarget").value;
+  if(!entry||!stop||!tgt){ $("rrResult").textContent="Enter entry, stop and target."; return; }
+  const risk=Math.abs(entry-stop), reward=Math.abs(tgt-entry);
+  const ratio = risk? reward/risk : 0;
+  $("rrResult").textContent = `R:R ≈ 1 : ${ratio.toFixed(2)} (reward / risk). Favorable structure does not guarantee a win.`;
+}
+
+/* ========== ACADEMY QUIZZES (aligned with expanded lessons) ========== */
+const academyQuizzes = {
+  investing: [
+    {q:"What is usually the first priority before investing money you might need soon?", opts:["Pick a hot stock","Build an emergency cash buffer","Maximize leverage"], a:1, why:"An emergency fund reduces the chance you must sell investments at a bad time."},
+    {q:"Investing typically emphasizes:", opts:["Day-to-day price moves","Long-term ownership and compounding","Guaranteed short-term profits"], a:1, why:"Time horizon and compounding are central to long-term investing education."},
+    {q:"Past market returns:", opts:["Guarantee future results","Are historical observations only","Eliminate the need for diversification"], a:1, why:"History is not a promise."},
+    {q:"Money needed for a purchase in 1–2 years is often better held in:", opts:["All equities","Safer cash or short bonds","A single speculative stock"], a:1, why:"Match risk to when you need the money."},
+    {q:"Paper trading in VANTIQ is mainly for:", opts:["Proving you can beat the market","Learning process and risk habits","Guaranteeing live profits"], a:1, why:"Education and process — not live edge proof."}
+  ],
+  compound: [
+    {q:"Compounding means:", opts:["Only adding new deposits","Earning returns on prior returns as well as new contributions","Timing the exact market bottom"], a:1, why:"Growth on top of prior growth."},
+    {q:"Higher fees over decades generally:", opts:["Have negligible impact","Can significantly reduce ending wealth","Always improve returns"], a:1, why:"Costs compound too."},
+    {q:"A constant average return model:", opts:["Matches real market paths exactly","Is a simplified illustration","Removes sequence risk"], a:1, why:"Real markets are volatile; sequence of returns matters."},
+    {q:"Sequence of returns risk is especially important when you are:", opts:["Only accumulating for decades with no withdrawals","Withdrawing from a portfolio","Ignoring fees"], a:1, why:"Order of returns matters more when cash flows out."},
+    {q:"Small differences in annual return over 20–30 years:", opts:["Rarely matter","Can create large gaps in ending wealth","Are illegal to illustrate"], a:1, why:"That is the power (and risk) of compounding illustrations."}
+  ],
+  allocate: [
+    {q:"Asset allocation mainly refers to:", opts:["Which single stock will double","How you split money across stocks, bonds, cash, etc.","Day-trading frequency"], a:1, why:"The mix across asset classes often drives long-term risk and return."},
+    {q:"A higher stock share historically meant:", opts:["Zero drawdowns","Higher average long-run return and higher short-term swings","Guaranteed outperformance every year"], a:1, why:"Risk and return are linked; history is not a guarantee."},
+    {q:"Money needed in 1–2 years is often better in:", opts:["All equities","Safer cash or short bonds","Leveraged crypto only"], a:1, why:"Time horizon should match risk."},
+    {q:"Bonds and cash in a portfolio typically:", opts:["Maximize expected growth","Add ballast and reduce short-term swings","Eliminate all risk"], a:1, why:"They trade some growth for stability."},
+    {q:"Rebalancing an allocation is mainly about:", opts:["Chasing last year’s winner","Restoring target weights after markets move","Guaranteeing higher returns"], a:1, why:"It keeps risk aligned with the plan."}
+  ],
+  charts: [
+    {q:"A candle that closes above its open is typically described as:", opts:["Bearish","Bullish","Doji only"], a:1, why:"Close higher than open is commonly shown as a bullish (green) candle."},
+    {q:"OHLC stands for:", opts:["Only High Low Close","Open High Low Close","Order Hedge Limit Cancel"], a:1, why:"Standard candle components."},
+    {q:"Moving averages primarily:", opts:["Predict the next tick with certainty","Smooth recent price to show average level","Eliminate the need for risk management"], a:1, why:"They lag and describe; they do not forecast with certainty."},
+    {q:"Volume under a chart shows:", opts:["Future direction","How much traded in each period","Guaranteed support levels"], a:1, why:"Participation size — still not a crystal ball."},
+    {q:"Charts are best treated as:", opts:["Perfect predictors","Summaries of past price behavior","Official exchange guarantees"], a:1, why:"They describe history."}
+  ],
+  patterns: [
+    {q:"An uptrend is often described as:", opts:["Lower highs and lower lows","Higher highs and higher lows","A single green candle"], a:1, why:"Classic trend structure language."},
+    {q:"Pattern names (flag, triangle, etc.) mainly help with:", opts:["Guaranteeing the next move","Communication and describing shapes","Eliminating risk"], a:1, why:"Labels are shorthand, not certainty."},
+    {q:"Treating any chart pattern as a certainty is:", opts:["Best practice","A common mistake","Required by exchanges"], a:1, why:"Context and risk placement matter more than the label."},
+    {q:"A range is typically:", opts:["A permanent trend","Price oscillating between roughly horizontal boundaries","Proof the next breakout wins"], a:1, why:"Sideways structure description."},
+    {q:"Recognizing structure helps you:", opts:["Predict exact future prices","Describe what price has been doing","Ignore risk limits"], a:1, why:"Description first; prediction is not guaranteed."}
+  ],
+  structure: [
+    {q:"Support and resistance are best treated as:", opts:["Exact lines that never fail","Zones / areas of prior reaction","Guaranteed reversal points"], a:1, why:"Think in zones. Breaks can be real or false."},
+    {q:"A break of a zone:", opts:["Always continues forever","May be real or false","Proves the next candle"], a:1, why:"Context and follow-through matter."},
+    {q:"Prior highs/lows can act as:", opts:["Irrelevant noise only","Potential magnets or barriers","Official exchange rules"], a:1, why:"Market participants often react near familiar levels."},
+    {q:"Broken support can later act as:", opts:["Nothing ever","Potential resistance (sometimes)","A legal requirement to sell"], a:1, why:"Role reversal is a common observation, not a law."},
+    {q:"Why do many traders watch the same levels?", opts:["Exchanges force them to","Shared attention can make levels more reactive","Levels are randomly generated"], a:1, why:"Self-fulfilling attention is part of market structure talk."}
+  ],
+  risk: [
+    {q:"A favorable risk/reward ratio guarantees a winning trade.", opts:["True","False"], a:1, why:"R:R is about payoff structure, not win probability."},
+    {q:"Risking a small % of capital per idea is intended to:", opts:["Maximize leverage","Survive a streak of losses","Guarantee profits"], a:1, why:"Survival and process over any single trade."},
+    {q:"Position size should consider:", opts:["Only how confident you feel","Distance to stop and account risk budget","The color of the candle"], a:1, why:"Math over emotion."},
+    {q:"If entry is 100 and stop is 95, risk per unit is:", opts:["100","5","95"], a:1, why:"|entry − stop| = 5."},
+    {q:"Risk management’s core educational goal is to:", opts:["Win every trade","Keep one idea from wrecking the account","Ignore stops"], a:1, why:"Survive so you can continue."}
+  ],
+  mistakes: [
+    {q:"Panic-selling a diversified long-term plan after a crash often:", opts:["Locks in losses and interrupts compounding","Guarantees you buy back lower","Is required by diversification rules"], a:0, why:"Selling turns a temporary decline into a permanent interruption."},
+    {q:"Chasing recent top performers frequently leads to:", opts:["Systematically better entry prices","Buying after strength and higher valuations","Eliminating risk"], a:1, why:"Performance chasing is a classic behavioral trap."},
+    {q:"Ignoring fees and taxes tends to:", opts:["Improve net results","Silently erode long-term wealth","Only matter for day traders"], a:1, why:"Costs compound against you."},
+    {q:"Over-concentrating in one stock mainly:", opts:["Removes all risk","Magnifies single-event risk","Is required for compounding"], a:1, why:"Idiosyncratic risk rises."},
+    {q:"Paper P/L in a simulator:", opts:["Proves live trading skill","Omits many real frictions and emotions","Replaces the need for education"], a:1, why:"Treat sim results as practice, not proof."}
+  ],
+  uncertainty: [
+    {q:"Indicators like MACD and RSI primarily:", opts:["Predict the next candle with high accuracy","Describe aspects of recent price behavior","Eliminate uncertainty"], a:1, why:"They summarize the past; markets remain uncertain."},
+    {q:"Even a sound long-term plan can experience:", opts:["Only green years","Multi-year drawdowns","Zero volatility"], a:1, why:"Ugly years are normal in equity investing."},
+    {q:"The goal of process and diversification is to:", opts:["Remove all uncertainty","Reduce the damage of being wrong","Guarantee the highest return"], a:1, why:"You manage risk; you do not eliminate uncertainty."},
+    {q:"Treating indicators as certainty machines is:", opts:["Best practice","A misunderstanding of what they do","Required by brokers"], a:1, why:"They are descriptive tools."},
+    {q:"Educational focus should prioritize:", opts:["Being right every time","Sizing risk, journaling, staying solvent","Ignoring drawdowns"], a:1, why:"Process over prediction."}
+  ]
+};
+
+function renderQuiz(topic){
+  const box = $("quiz"+topic.charAt(0).toUpperCase()+topic.slice(1));
+  if(!box) return;
+  const list = academyQuizzes[topic] || [];
+  if(!quizState[topic]) quizState[topic] = {i:0, score:0};
+  const st = quizState[topic];
+  if(st.i >= list.length){
+    box.innerHTML = `<div class="goodnotice">Quiz complete for this topic. Score: ${st.score}/${list.length}. <button data-retry="${topic}">Retry</button></div>`;
+    box.querySelector("[data-retry]")?.addEventListener("click", ()=>{ quizState[topic]={i:0,score:0}; renderQuiz(topic); });
+    return;
+  }
+  const item = list[st.i];
+  box.innerHTML = `
+    <div class="q">Q${st.i+1}. ${item.q}</div>
+    <div class="opts">${item.opts.map((o,i)=>`<button data-a="${i}">${o}</button>`).join("")}</div>
+    <div class="quiz-feedback" id="qf-${topic}"></div>
+    <p class="small muted">Question ${st.i+1} of ${list.length}</p>`;
+  box.querySelectorAll("[data-a]").forEach(b=>{
+    b.onclick = ()=>{
+      const ok = +b.dataset.a === item.a;
+      if(ok) st.score++;
+      $("qf-"+topic).textContent = (ok?"Correct. ":"Not quite. ") + item.why;
+      $("qf-"+topic).className = "quiz-feedback " + (ok?"pos":"neg");
+      st.i++;
+      setTimeout(()=>renderQuiz(topic), 900);
+    };
+  });
+}
+
+function drawAcademyViz(topic){
+  const map = {
+    investing:"vizInvesting", compound:"cmpChart", allocate:"vizAlloc",
+    charts:"vizCharts", patterns:"vizPatterns", structure:"vizStructure",
+    risk:"vizRisk", mistakes:"vizMistakes", uncertainty:"vizUncertainty"
+  };
+  const id = map[topic];
+  if(!id || !$(id)) return;
+  const cv = $(id);
+  const ctx = cv.getContext("2d");
+  const box = cv.getBoundingClientRect();
+  const dpr = devicePixelRatio||1;
+  cv.width = box.width*dpr; cv.height = box.height*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const w=box.width, h=box.height, pad=16;
+
+  if(topic==="compound") return;
+
+  ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle="#1e2d3c"; ctx.lineWidth=1;
+  for(let i=0;i<4;i++){ const yy=pad+i*(h-2*pad)/3; ctx.beginPath(); ctx.moveTo(pad,yy); ctx.lineTo(w-pad,yy); ctx.stroke(); }
+
+  if(topic==="investing" || topic==="uncertainty"){
+    let y=h*0.6; ctx.strokeStyle="#ff748088"; ctx.beginPath();
+    for(let i=0;i<60;i++){ y+= (Math.random()-0.5)*12; const x=pad+i*(w-2*pad)/59; if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+    ctx.stroke();
+    ctx.strokeStyle="#3bd6a0"; ctx.lineWidth=2; ctx.beginPath();
+    for(let i=0;i<60;i++){ const x=pad+i*(w-2*pad)/59; const yy=h*0.7 - i*1.2; if(i===0)ctx.moveTo(x,yy); else ctx.lineTo(x,yy); }
+    ctx.stroke();
+  } else if(topic==="allocate"){
+    const pct = +($("allocPct")?.value||60);
+    ctx.fillStyle="#3bd6a0"; ctx.fillRect(pad, pad, (w-2*pad)*(pct/100), h-2*pad);
+    ctx.fillStyle="#79baff"; ctx.fillRect(pad+(w-2*pad)*(pct/100), pad, (w-2*pad)*((100-pct)/100), h-2*pad);
+    ctx.fillStyle="#edf4fa"; ctx.font="12px system-ui";
+    ctx.fillText("Stocks "+pct+"%", pad+8, pad+20);
+    ctx.fillText("Bonds/Cash "+(100-pct)+"%", pad+8, pad+38);
+  } else if(topic==="charts"){
+    const demo = genCandles(100, "1D", 24);
+    let min=Math.min(...demo.map(x=>x.l)), max=Math.max(...demo.map(x=>x.h));
+    const yAt=v=>pad+(1-(v-min)/(max-min||1))*(h-2*pad);
+    demo.forEach((c,i)=>{
+      const x=pad+i*(w-2*pad)/23;
+      const up=c.c>=c.o;
+      ctx.strokeStyle=up?"#3bd6a0":"#ff7480"; ctx.fillStyle=ctx.strokeStyle;
+      ctx.beginPath(); ctx.moveTo(x,yAt(c.h)); ctx.lineTo(x,yAt(c.l)); ctx.stroke();
+      const y1=yAt(Math.max(c.o,c.c)), y2=yAt(Math.min(c.o,c.c));
+      ctx.fillRect(x-3,y1,6,Math.max(1,y2-y1));
+    });
+  } else if(topic==="patterns"){
+    ctx.strokeStyle="#3bd6a0"; ctx.lineWidth=2; ctx.beginPath();
+    [[0,.7],[.2,.55],[.35,.6],[.55,.4],[.7,.45],[.9,.25]].forEach(([rx,ry],i)=>{
+      const x=pad+rx*(w-2*pad), y=pad+ry*(h-2*pad);
+      if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    });
+    ctx.stroke();
+  } else if(topic==="structure"){
+    ctx.fillStyle="rgba(241,198,109,.2)";
+    ctx.fillRect(pad, h*0.3, w-2*pad, 18);
+    ctx.fillStyle="rgba(121,186,255,.2)";
+    ctx.fillRect(pad, h*0.65, w-2*pad, 18);
+    ctx.strokeStyle="#f1c66d"; ctx.beginPath(); ctx.moveTo(pad,h*0.3+9); ctx.lineTo(w-pad,h*0.3+9); ctx.stroke();
+    ctx.strokeStyle="#79baff"; ctx.beginPath(); ctx.moveTo(pad,h*0.65+9); ctx.lineTo(w-pad,h*0.65+9); ctx.stroke();
+  } else if(topic==="risk"){
+    ctx.fillStyle="#ff7480"; ctx.fillRect(pad, h*0.4, (w-2*pad)*0.25, 24);
+    ctx.fillStyle="#3bd6a0"; ctx.fillRect(pad+(w-2*pad)*0.3, h*0.4, (w-2*pad)*0.55, 24);
+    ctx.fillStyle="#edf4fa"; ctx.font="12px system-ui";
+    ctx.fillText("Risk", pad+4, h*0.4-6);
+    ctx.fillText("Reward (example 1:2+)", pad+(w-2*pad)*0.3+4, h*0.4-6);
+  } else if(topic==="mistakes"){
+    ctx.strokeStyle="#3bd6a0"; ctx.lineWidth=2; ctx.beginPath();
+    let y=h*0.5;
+    for(let i=0;i<50;i++){ y -= 0.8; if(i>20&&i<30) y+=3; const x=pad+i*(w-2*pad)/49; if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+    ctx.stroke();
+    ctx.strokeStyle="#ff7480"; ctx.setLineDash([4,3]); ctx.beginPath();
+    ctx.moveTo(pad+20*(w-2*pad)/49, h*0.5-16); ctx.lineTo(w-pad, h*0.75);
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+}
+
+function compoundCalc(){
+  const start=+$("cmpStart")?.value||0, monthly=+$("cmpMonthly")?.value||0;
+  const years=+$("cmpYears")?.value||0, rate=(+$("cmpRate")?.value||0)/100;
+  if(!$("cmpResult")) return;
+  const months=Math.round(years*12), r=rate/12;
+  let bal=start; const points=[bal];
+  for(let i=0;i<months;i++){ bal=bal*(1+r)+monthly; if(i%12===11||i===months-1) points.push(bal); }
+  const contrib=start+monthly*months;
+  $("cmpResult").textContent=usd(bal);
+  $("cmpBreakdown").textContent=`Contributions ≈ ${usd(contrib)} · Illustrative growth ≈ ${usd(bal-contrib)}. Constant return assumed — real markets are volatile.`;
+  const cv=$("cmpChart"); if(!cv) return;
+  const ctx=cv.getContext("2d");
+  const box=cv.getBoundingClientRect(); const dpr=devicePixelRatio||1;
+  cv.width=box.width*dpr; cv.height=box.height*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  const w=box.width,h=box.height,pad=20; const max=Math.max(...points,1);
+  ctx.strokeStyle="#293b4b"; ctx.lineWidth=1;
+  for(let i=0;i<4;i++){ const yy=pad+i*(h-2*pad)/3; ctx.beginPath(); ctx.moveTo(pad,yy); ctx.lineTo(w-pad,yy); ctx.stroke(); }
+  ctx.strokeStyle="#3bd6a0"; ctx.lineWidth=2; ctx.beginPath();
+  points.forEach((v,i)=>{ const x=pad+i*(w-2*pad)/Math.max(points.length-1,1); const y=pad+(1-v/max)*(h-2*pad); if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y); });
+  ctx.stroke();
+}
+
+function allocUpdate(){
+  const pct=+$("allocPct")?.value||60;
+  if($("allocPctLabel")) $("allocPctLabel").textContent=pct;
+  if($("allocMix")) $("allocMix").textContent=pct+"% stocks / "+(100-pct)+"% bonds-or-cash (toy split).";
+  if($("allocFeel")){
+    if(pct>=80) $("allocFeel").textContent="Feels aggressive: large drawdowns are normal in bad years.";
+    else if(pct>=55) $("allocFeel").textContent="Balanced-growth style: meaningful equity risk with some ballast.";
+    else if(pct>=30) $("allocFeel").textContent="Moderate: smoother ride, lower expected long-run growth than stock-heavy.";
+    else $("allocFeel").textContent="Conservative: prioritizes stability over growth.";
+  }
+  drawAcademyViz("allocate");
+}
+
+function showAcademy(panel){
+  document.querySelectorAll(".academy-panel").forEach(el=>el.classList.add("hidden"));
+  const map={investing:"academyInvesting",compound:"academyCompound",allocate:"academyAllocate",charts:"academyCharts",patterns:"academyPatterns",structure:"academyStructure",risk:"academyRisk",mistakes:"academyMistakes",uncertainty:"academyUncertainty"};
+  const id=map[panel]||"academyInvesting";
+  $(id).classList.remove("hidden");
+  document.querySelectorAll("[data-academy]").forEach(b=>b.classList.toggle("active", b.dataset.academy===panel));
+  if(panel==="compound") compoundCalc();
+  if(panel==="allocate") allocUpdate();
+  drawAcademyViz(panel);
+  renderQuiz(panel);
+}
+
+/* ========== REPLAY / BACKTEST ========== */
+let replayIndex=10;
+function drawReplay(){
+  drawChart("replayChart", candles.slice(0,replayIndex), {annotations:false, noZoom:true});
+  $("replayStep").textContent=replayIndex+" / "+candles.length;
+  $("replayPrompt").textContent=replayIndex<candles.length?"What might the next candle do? Write a hypothesis before revealing it.":"Replay complete.";
+}
+function backtest(){
+  const c=candles.map(x=>x.c);
+  const f=ema(c,9), s=sma(c,20);
+  const spread=+$("btSpread")?.value||0;
+  let cash0=1000, units=0, trades=0, wins=0, entry=0;
+  for(let i=20;i<c.length;i++){
+    if(!units && f[i]>s[i] && f[i-1]<=s[i-1]){ const px=c[i]*(1+spread); units=cash0/px; entry=px; cash0=0; trades++; }
+    else if(units && f[i]<s[i] && f[i-1]>=s[i-1]){ const px=c[i]*(1-spread); cash0=units*px; if(px>entry)wins++; units=0; }
+  }
+  const end=cash0+units*c.at(-1)*(units?(1-spread):1);
+  const ret=((end/1000)-1)*100;
+  $("backtestResult").textContent=`Synthetic-series result: start $1,000 → end ${usd(end)} (${ret>=0?"+":""}${ret.toFixed(2)}%). ${trades} crossover entries`+(spread?` with ${(spread*100).toFixed(2)}% spread`:"")+". One illustrative path only.";
+  $("backtestWhy").classList.remove("hidden");
+  $("backtestWhyText").textContent = ret>5
+    ? "On this path the fast average stayed above the slow during larger upward segments. A different path can reverse the result."
+    : ret<-5
+    ? "Crossovers lagged or fired in ranging sections — a common failure mode. Costs made it worse."
+    : "Results near flat. Short trends relative to average lengths often produce this.";
+}
+
+/* ========== PORTFOLIO STATS ========== */
+function renderPortfolioStats(){
+  const closed=state.history.filter(h=>h.side.includes("SELL")||h.pnl);
+  $("closedCount").textContent=closed.length;
+  const wins=closed.filter(h=>(h.pnl||0)>0);
+  $("winRate").textContent=closed.length?( (wins.length/closed.length*100).toFixed(0)+"%" ):"—";
+  const gp=wins.reduce((s,h)=>s+(h.pnl||0),0);
+  const gl=closed.filter(h=>(h.pnl||0)<0).reduce((s,h)=>s+Math.abs(h.pnl||0),0);
+  $("profitFactor").textContent=gl>0?(gp/gl).toFixed(2): (gp>0?"∞":"—");
+
+  $("history").innerHTML = state.history.slice().reverse().map(h=>`
+    <tr><td>${h.date}</td><td>${h.symbol}</td><td>${h.side}</td><td>${h.qty}</td>
+    <td>${usd(h.price)}</td><td class="${(h.pnl||0)>=0?"pos":"neg"}">${usd(h.pnl||0)}</td>
+    <td>${h.note||""}</td></tr>`).join("") || `<tr><td colspan="7" class="muted">No trades yet</td></tr>`;
+
+  const pos=Object.values(state.positions);
+  if(!pos.length){ $("riskSummary").textContent="No open positions."; $("riskDetails").textContent=""; }
+  else {
+    $("riskSummary").textContent=`${pos.length} open position(s). Review size vs account equity.`;
+    $("riskDetails").textContent=pos.map(p=>`${p.symbol}: ${p.qty} @ ${usd(p.avg)}`).join(" · ");
+  }
+
+  const review = $("strategyReview");
+  if(closed.length>=3){
+    const avgW = wins.length ? gp/wins.length : 0;
+    const losses = closed.filter(h=>(h.pnl||0)<0);
+    const avgL = losses.length ? gl/losses.length : 0;
+    review.innerHTML = `<p>Closed trades: ${closed.length}. Win rate ${wins.length}/${closed.length}. Avg win ≈ ${usd(avgW)}, avg loss ≈ ${usd(avgL)}. Concentration and sample size still matter — this is a toy review.</p>`;
+  }
+}
+
+/* ========== GLOBAL TOUR ========== */
+const tutorialSteps=[
+  {title:"Welcome to VANTIQ V5.3", text:"Understand the market. Master your strategy. This is an educational paper-trading lab — not a broker and not advice. Each main tab has its own first-time tip you can skip."},
+  {title:"Practice desk", text:"Pick Stocks, ETFs, Crypto, or Forex. Crypto can stream from Coinbase. Other markets use simulated live updates so prices tick while you practice. Use Zoom in to focus on the recent part of the chart."},
+  {title:"Charts & tools", text:"Timeframes from 1m to 1Y. Toggle SMA, EMA, volume, S/R. Right-click (or long-press) for markers, auto-buy/sell lines, and range zones. Multi TF opens a split workspace."},
+  {title:"Order ticket", text:"Practice market, limit, stop, and stop-limit paper orders with a demo spread model. Journal notes and protective levels support process — not live edge."},
+  {title:"Academy", text:"Nine topics with expanded lessons, visuals, and multi-question quizzes. Lessons now cover the ideas asked in the quizzes. Start with Investing 101 if you are new."},
+  {title:"Coach, Portfolio, Replay", text:"Coach describes recent trend/momentum (not predictions). Portfolio tracks win rate and journal. Replay walks candle-by-candle; backtest is one synthetic path only."},
+  {title:"You’re ready", text:"Open any tab for a detailed tip the first time. Restart the full tour and all tab tips anytime from Data & settings."}
+];
+
+function showTutorialStep(){
+  const banner=$("tutorialBanner");
+  if(state.tutorialDone){ banner.classList.add("hidden"); return; }
+  banner.classList.remove("hidden");
+  const step=Math.min(state.tutorialStep, tutorialSteps.length-1);
+  const t=tutorialSteps[step];
+  $("tutTitle").textContent=t.title; $("tutText").textContent=t.text;
+  $("tutDots").innerHTML=tutorialSteps.map((_,i)=>`<span class="${i===step?"on":""}"></span>`).join("");
+  $("tutNext").textContent=step===tutorialSteps.length-1?"Finish":"Next";
+}
+function advanceTutorial(){
+  if(state.tutorialStep>=tutorialSteps.length-1){ state.tutorialDone=true; state.tutorialStep=0; save(); $("tutorialBanner").classList.add("hidden"); return; }
+  state.tutorialStep++; save(); showTutorialStep();
+}
+
+/* ========== PER-TAB TIPS (first visit only) ========== */
+const tabTips = {
+  trade: {
+    title: "Practice desk — how to use it",
+    body: `<ul>
+      <li><b>Market tabs</b> (Stocks / ETFs / Crypto / Forex): switch asset classes. Crypto can go live via Coinbase; others use simulated live ticks.</li>
+      <li><b>Asset dropdown & ranges</b>: pick the symbol and timeframe (1m–1Y).</li>
+      <li><b>Zoom in / out / Reset</b>: focus on the recent part of the chart without changing the underlying series. Mouse wheel also zooms.</li>
+      <li><b>Multi TF</b>: open four intraday charts side by side.</li>
+      <li><b>Order ticket</b>: BUY/SELL, order type, quantity, spread model → Place paper order.</li>
+      <li><b>Right-click chart</b>: markers, auto-buy/sell lines, range zones.</li>
+      <li><b>Indicator toggles</b>: SMA 20, EMA 9, Volume, S/R zones.</li>
+    </ul>`
+  },
+  portfolio: {
+    title: "Portfolio — what you’re seeing",
+    body: `<ul>
+      <li><b>Metrics</b>: closed trade count, win rate, profit factor from your paper history.</li>
+      <li><b>Journal table</b>: every fill with optional notes — review process, not just P/L.</li>
+      <li><b>Risk snapshot</b>: open positions vs equity.</li>
+      <li><b>Strategy review</b>: appears after a few closed trades with simple averages.</li>
+    </ul>`
+  },
+  academy: {
+    title: "Academy — how to learn here",
+    body: `<ul>
+      <li>Each topic has <b>expanded lessons</b>, a visual, and a multi-question quiz.</li>
+      <li>Lessons were rewritten so quiz ideas are taught in the text first.</li>
+      <li>Use the topic buttons to switch. Interactive tools (compounding calculator, allocation slider) update the visuals live.</li>
+      <li>Quizzes show immediate feedback and a final score; you can retry anytime.</li>
+    </ul>`
+  },
+  coach: {
+    title: "Coach & risk — tools",
+    body: `<ul>
+      <li><b>Coach snapshot</b>: descriptive read of trend vs 20-bar average and RSI-style momentum. Not a buy/sell signal.</li>
+      <li><b>Position size helper</b>: enter balance, risk %, entry, and stop → suggested size so one stop ≈ your risk budget.</li>
+      <li><b>Risk / Reward</b>: enter target to see reward÷risk. Favorable R:R is structure, not a win guarantee.</li>
+    </ul>`
+  },
+  replay: {
+    title: "Replay & backtest",
+    body: `<ul>
+      <li><b>Replay slider</b>: reveal history bar by bar. Write a hypothesis before clicking Reveal next.</li>
+      <li><b>Backtest</b>: simple EMA/SMA crossover on the current synthetic series with optional spread. One path only — not proof of edge.</li>
+    </ul>`
+  },
+  settings: {
+    title: "Data & settings",
+    body: `<ul>
+      <li><b>Crypto</b>: connect/disconnect Coinbase public ticker.</li>
+      <li><b>Sim-live</b>: turn simulated live ticks on/off for stocks, ETFs, and forex.</li>
+      <li><b>Custom endpoint</b>: optional HTTPS quote API for real data (you host the backend).</li>
+      <li><b>Export / Reset / Restart tour</b>: backup journal JSON, reset paper account, or show the full tour and all tab tips again.</li>
+    </ul>`
+  }
+};
+
+function showTabTip(viewId){
+  const tipEl = $("tip-"+viewId);
+  if(!tipEl) return;
+  if(state.tabTips && state.tabTips[viewId]){ tipEl.classList.add("hidden"); return; }
+  const tip = tabTips[viewId];
+  if(!tip){ tipEl.classList.add("hidden"); return; }
+  tipEl.innerHTML = `<h3>${tip.title}</h3>${tip.body}
+    <div class="tip-actions">
+      <button class="primary" data-dismiss-tip="${viewId}">Got it</button>
+      <button data-skip-tip="${viewId}">Skip</button>
+    </div>`;
+  tipEl.classList.remove("hidden");
+  tipEl.querySelector("[data-dismiss-tip]")?.addEventListener("click", ()=>{
+    state.tabTips = state.tabTips || {};
+    state.tabTips[viewId] = true;
+    save();
+    tipEl.classList.add("hidden");
+  });
+  tipEl.querySelector("[data-skip-tip]")?.addEventListener("click", ()=>{
+    state.tabTips = state.tabTips || {};
+    state.tabTips[viewId] = true;
+    save();
+    tipEl.classList.add("hidden");
+  });
+}
+
+/* ========== WIRING ========== */
+document.querySelectorAll("[data-view]").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x===b));
+    document.querySelectorAll(".view").forEach(x=>x.classList.toggle("show", x.id===b.dataset.view));
+    const v = b.dataset.view;
+    if(v==="replay") drawReplay();
+    if(v==="portfolio") renderPortfolioStats();
+    if(v==="academy") showAcademy(document.querySelector("[data-academy].active")?.dataset.academy||"investing");
+    if(v==="coach") coach();
+    showTabTip(v);
+  };
+});
+
+document.querySelectorAll("[data-market]").forEach(b=>{
+  b.onclick=()=>{
+    market=b.dataset.market;
+    document.querySelectorAll("[data-market]").forEach(x=>x.classList.toggle("active",x===b));
+    const a=catalog[market];
+    $("assetSelect").innerHTML=a.map(x=>`<option value="${x[0]}">${x[0]} · ${x[1]}</option>`).join("");
+    asset=a[0];
+    refreshCandles();
+    renderAll();
+    autoLive();
+  };
+});
+
+document.querySelectorAll("[data-range]").forEach(b=>{
+  b.onclick=()=>{
+    rangeKey=b.dataset.range;
+    document.querySelectorAll("[data-range]").forEach(x=>x.classList.toggle("active",x===b));
+    refreshCandles();
+    renderAll();
+    $("replayRange").max=candles.length;
+    if(replayIndex>candles.length) replayIndex=Math.min(10,candles.length);
+  };
+});
+
+document.querySelectorAll("[data-academy]").forEach(b=>b.onclick=()=>showAcademy(b.dataset.academy));
+
+$("assetSelect").onchange=()=>{
+  asset=catalog[market].find(a=>a[0]===$("assetSelect").value);
+  refreshCandles();
+  renderAll();
+  autoLive();
+};
+
+$("buyBtn").onclick=()=>setSide("BUY");
+$("sellBtn").onclick=()=>setSide("SELL");
+$("orderType").onchange=setOrderFields;
+$("submitOrder").onclick=submitOrder;
+$("qty").oninput=updateEstimate;
+$("execModel").onchange=updateEstimate;
+
+$("toggleSMA").onclick=()=>{ showSMA=!showSMA; $("toggleSMA").classList.toggle("active",showSMA); renderChart(); };
+$("toggleEMA").onclick=()=>{ showEMA=!showEMA; $("toggleEMA").classList.toggle("active",showEMA); renderChart(); };
+$("toggleVolume").onclick=()=>{ showVol=!showVol; $("toggleVolume").classList.toggle("active",showVol); renderChart(); };
+$("toggleSR").onclick=()=>{ showSR=!showSR; $("toggleSR").classList.toggle("active",showSR); renderChart(); };
+
+$("addWatch").onclick=()=>{ if(!state.watch.includes(asset[0])) state.watch.push(asset[0]); renderWatch(); save(); };
+
+["riskBalance","riskPercent","riskEntry","riskStop"].forEach(id=>{ $(id).oninput=()=>{ sizeCalc(); rrCalc(); }; });
+$("rrTarget").oninput=rrCalc;
+
+["cmpStart","cmpMonthly","cmpYears","cmpRate"].forEach(id=>{ const el=$(id); if(el) el.oninput=compoundCalc; });
+const allocEl=$("allocPct"); if(allocEl) allocEl.oninput=allocUpdate;
+
+$("replayRange").oninput=()=>{ replayIndex=+$("replayRange").value; drawReplay(); };
+$("revealNext").onclick=()=>{ replayIndex=Math.min(candles.length,replayIndex+1); $("replayRange").value=replayIndex; drawReplay(); };
+$("resetReplay").onclick=()=>{ replayIndex=10; $("replayRange").value=10; $("replayNote").value=""; drawReplay(); };
+$("runBacktest").onclick=backtest;
+
+$("saveEndpoint").onclick=()=>{ state.endpoint=$("quoteEndpoint").value.trim(); save(); $("endpointStatus").textContent=state.endpoint?"Endpoint saved on this device.":"No endpoint configured."; };
+$("exportData").onclick=()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="vantiq-v5-backup.json"; a.click();
+};
+$("resetAccount").onclick=()=>{
+  if(confirm("Reset paper account to $1,000 and clear history?")){ localStorage.removeItem("vantiq-v5"); state=loadState(); renderAll(); }
+};
+$("startTutorial").onclick=()=>{
+  state.tutorialDone=false; state.tutorialStep=0; state.tabTips={}; save();
+  showTutorialStep();
+  document.querySelectorAll(".tab-tip").forEach(el=>el.classList.add("hidden"));
+};
+$("tutNext").onclick=advanceTutorial;
+$("tutSkip").onclick=()=>{ state.tutorialDone=true; save(); $("tutorialBanner").classList.add("hidden"); };
+
+$("connectCrypto").onclick=connectCrypto;
+$("disconnectCrypto").onclick=()=>{ if(liveSocket) liveSocket.close(); liveSocket=null; liveMode=false; $("cryptoStatus").textContent="Disconnected."; $("feedStatus").textContent="DEMO DATA"; $("feedStatus").classList.remove("live"); };
+$("toggleSimLive").onclick=toggleSimLive;
+
+if(state.endpoint) $("quoteEndpoint").value=state.endpoint;
+
+/* PWA */
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("./sw.js").catch(()=>{});
+}
+let installPrompt=null;
+window.addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); installPrompt=e; $("installBtn").classList.remove("hidden"); });
+$("installBtn").onclick=async()=>{
+  if(installPrompt){ installPrompt.prompt(); await installPrompt.userChoice; installPrompt=null; $("installBtn").classList.add("hidden"); }
+  else alert("Use your browser menu → Install app / Add to Home Screen.");
+};
+
+window.addEventListener("resize", ()=>{ renderChart(); if(multiMode) renderMulti(); if($("replay").classList.contains("show")) drawReplay(); });
+
+function initAssets(){
+  const a=catalog[market];
+  $("assetSelect").innerHTML=a.map(x=>`<option value="${x[0]}">${x[0]} · ${x[1]}</option>`).join("");
+  asset=a[0];
+  refreshCandles();
+}
+function renderAll(){
+  renderChart();
+  renderAccount();
+  renderPortfolioStats();
+  if(multiMode) renderMulti();
+}
+
+/* BOOT */
+hydratePricesFromMemory();
+initAssets();
+setOrderFields();
+showAcademy("investing");
+$("replayRange").max=candles.length;
+showTutorialStep();
+showTabTip("trade");
+renderAll();
+setTimeout(autoLive, 400);
+$("simLiveStatus").textContent = "Sim-live for non-crypto: " + (simLiveOn?"on":"off");
+// Persist prices when leaving the page so the next open continues from here
+window.addEventListener("pagehide", ()=>{
+  if(asset) rememberPrice(asset[0], lastPrice());
+  save();
+});
+document.addEventListener("visibilitychange", ()=>{
+  if(document.visibilityState==="hidden"){
+    if(asset) rememberPrice(asset[0], lastPrice());
+    save();
+  } else if(document.visibilityState==="visible" && simLiveOn && market!=="crypto"){
+    // briefly re-hydrate drift for time spent in background, then resume ticks
+    hydratePricesFromMemory();
+    refreshCandles();
+    renderAll();
+    startSimLive();
+  }
+});
+</script>
+</body>
+</html>
